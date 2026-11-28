@@ -27,6 +27,7 @@ import { twinLine } from '../../lib/sol-twin';
 import { collectStandardDocs } from '../../lib/standard-refs';
 import { drawingsBlock } from '../../lib/drawings-copy';
 import { buildDiagram } from '../../lib/diagram';
+import { isIndexableSolicitation } from '../../lib/index-policy';
 
 export const prerender = false;
 
@@ -56,6 +57,8 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=600, st
 
 const { sol, awards, fscName, hasOpenPage, purchaseRequest, techDocs, partPrices, partPriceCount, matchedAwards, twin, samAttachments } = page;
 const isOpen = sol.status === 'open';
+// Indexed only while open and with a price history for the part (lib/index-policy.ts); same rule as the entity sitemap.
+const indexable = isIndexableSolicitation({ open: isOpen && (daysUntilClose(sol.returnBy, new Date()) ?? 0) >= 0, pricedPurchases: partPriceCount });
 const dashed = sol.nsn ? toDashedNsn(sol.nsn) : null;
 const itemLabel = sol.nomenclature ?? sol.itemName ?? sol.solNumber;
 const sourceName = sol.source === 'sam_gov' ? 'SAM.gov' : 'DIBBS';
@@ -121,6 +124,7 @@ const primaryLabel = isOpen
   pageType="WebPage"
   canonicalUrl={canonicalUrl}
   extraSchema={[breadcrumbSchema]}
+  noindex={indexable ? undefined : 'follow'}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a> › <a href="/open/">Open demand</a> › {sol.solNumber}

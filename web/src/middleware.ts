@@ -5,6 +5,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { EMBED_CSP, SITE_CSP, isEmbedPath } from './lib/csp';
 import { isAccountPath } from './lib/account';
+import { NSN_PAGE_PATH } from './lib/index-policy';
 
 const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
@@ -49,7 +50,10 @@ const unavailablePage = (): Response =>
     { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '900' } }
   );
 
-type Runtime = { ctx?: { waitUntil?: (p: Promise<unknown>) => void } };
+type Runtime = {
+  ctx?: { waitUntil?: (p: Promise<unknown>) => void };
+  env?: { ASSETS?: { fetch: (req: Request | string) => Promise<Response> } };
+};
 
 // Set by the deploy workflow (the run id); 'dev' locally.
 const BUILD_ID: string = import.meta.env.PUBLIC_BUILD_ID || 'dev';
@@ -81,6 +85,20 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   } catch {
     res = new Response(null, { status: 500 });
   }
+  // A well-formed part URL that is not in the catalog (the part was dropped, or never had buying
+  // activity) answers 410 Gone, not 404: Search Console listed hundreds of such part URLs as
+  // "Not found", and 410 tells Google to drop them. The body is the site's normal not-found page.
+  if (res.status === 404 && NSN_PAGE_PATH.test(url.pathname)) {
+    let body: BodyInit | null = res.body;
+    if (!body) {
+      const assets = (ctx.locals as { runtime?: Runtime }).runtime?.env?.ASSETS;
+      body = assets ? await assets.fetch(new Request(new URL('/404.html', url.origin))).then((r) => r.text()).catch(() => null) : null;
+    }
+    const headers = new Headers(res.headers);
+    if (body !== null && !headers.has('Content-Type')) headers.set('Content-Type', 'text/html; charset=utf-8');
+    if (!headers.has('Cache-Control')) headers.set('Cache-Control', 'public, s-maxage=300');
+    res = new Response(body ?? 'This part is not in the NSN Explorer catalog.', { status: 410, headers });
+  }
   if (dbRoute && res.status >= 500) {
     if (!res.headers.get('content-type')?.includes('json')) res = unavailablePage();
   }
@@ -95,7 +113,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   }
 
   // Store successful and not-found answers; Cache-Control (s-maxage) sets the lifetime.
-  if (edge && (res.status === 200 || res.status === 404) && /s-maxage=/.test(res.headers.get('Cache-Control') ?? '')) {
+  if (edge && (res.status === 200 || res.status === 404 || res.status === 410) && /s-maxage=/.test(res.headers.get('Cache-Control') ?? '')) {
     const put = edge.put(cacheKey, res.clone()).catch(() => {});
     (ctx.locals as { runtime?: Runtime }).runtime?.ctx?.waitUntil?.(put);
   }

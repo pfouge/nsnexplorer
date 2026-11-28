@@ -16,6 +16,7 @@ import Spark from '../../components/Spark.astro';
 import DensityToggle from '../../components/DensityToggle.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { SITE_URL } from '../../consts';
+import { isIndexablePart } from '../../lib/index-policy';
 import { buildDiagram } from '../../lib/diagram';
 import { ASSIST_QUICK_SEARCH_URL, collectStandardDocs, extractStandardRefs } from '../../lib/standard-refs';
 import { DRAWINGS_ANCHOR, techDocsLineForPart } from '../../lib/drawings-copy';
@@ -94,6 +95,8 @@ const { nsn, fsc, partNumbers, contractActions } = page;
 // they stay in the lists and the win record, and are left out of every price, count and dollar figure.
 const allPricePoints = page.pricePoints;
 const rawPoints = allPricePoints.filter((p) => !p.isCeiling);
+// Thin part pages stay reachable but out of the index and the sitemap (lib/index-policy.ts).
+const indexable = isIndexablePart({ pricedPurchases: rawPoints.length, solicitations: page.solicitations.length });
 const purchaseActions = contractActions.filter((c) => !c.isCeiling);
 const agencySlugById = new Map(page.agencies.map((a) => [a.agencyId, a.slug]));
 const allSols = page.solicitations;
@@ -304,6 +307,7 @@ const datasetSchema = {
   canonicalUrl={canonicalUrl}
   extraSchema={[breadcrumbSchema, datasetSchema]}
   headLinks={[{ rel: 'alternate', type: 'text/markdown', href: `${SITE_URL}/nsn/${dashed}.md` }]}
+  noindex={indexable ? undefined : 'follow'}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a> ›

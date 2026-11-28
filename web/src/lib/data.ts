@@ -28,6 +28,7 @@ import type { RepeatRow, StateCount, WeekCount, WinnerRow } from './viz-class';
 import type { ClassActionSummary } from './class-actions';
 import { loadContractActions } from './class-actions-db';
 import { NOT_CEILING_PRICE_POINT_SQL, NOT_CONTRACT_CEILING_SQL } from './contract-ceiling';
+import { indexablePartSql } from './index-policy';
 
 export * from './shared';
 export type { ServiceNotice } from './services';
@@ -206,8 +207,14 @@ export function loadNsnSitemapCodes(): Promise<string[]> {
       const pool = await openPool();
       try {
         const res = await pool.query<{ nsn: string }>(
+          // Only part pages that pass lib/index-policy.ts: the others are noindex.
           `SELECT n.nsn FROM pub.nsns n JOIN pub.fsc f ON f.fsc = n.fsc
-           WHERE f.render_depth <> 'excluded' ORDER BY n.nsn`
+           LEFT JOIN (SELECT pp.nsn, count(*)::int AS c FROM pub.price_points pp
+                      WHERE ${NOT_CEILING_PRICE_POINT_SQL} GROUP BY pp.nsn) p ON p.nsn = n.nsn
+           LEFT JOIN (SELECT s.nsn, count(*)::int AS c FROM pub.solicitations s GROUP BY s.nsn) s ON s.nsn = n.nsn
+           WHERE f.render_depth <> 'excluded'
+             AND ${indexablePartSql('COALESCE(p.c, 0)', 'COALESCE(s.c, 0)')}
+           ORDER BY n.nsn`
         );
         return res.rows.map((r) => r.nsn);
       } finally {
@@ -235,9 +242,11 @@ export function loadEntitySitemapPaths(): Promise<string[]> {
         const [sup, sols] = await Promise.all([
           pool.query<{ cage: string }>(`SELECT DISTINCT cage FROM pub.price_points WHERE cage IS NOT NULL ORDER BY cage`),
           pool.query<{ sol_number: string }>(
-            `SELECT sol_number FROM pub.solicitations
-             WHERE status = 'open' AND (return_by IS NULL OR return_by >= CURRENT_DATE)
-             ORDER BY sol_number`
+            // Open, and the part has a priced purchase (lib/index-policy.ts isIndexableSolicitation).
+            `SELECT s.sol_number FROM pub.solicitations s
+             WHERE s.status = 'open' AND (s.return_by IS NULL OR s.return_by >= CURRENT_DATE)
+               AND EXISTS (SELECT 1 FROM pub.price_points pp WHERE pp.nsn = s.nsn AND ${NOT_CEILING_PRICE_POINT_SQL})
+             ORDER BY s.sol_number`
           ),
         ]);
         return [
