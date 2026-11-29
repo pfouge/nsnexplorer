@@ -1,0 +1,144 @@
+{
+  "_note": "Facts drawn 2026-11-28 from pub.solicitations (source='sam_gov', service codes). 'names' lists every code and notice title a page may name; titles are as stored, or with a leading solicitation number / code prefix stripped. 'setaside' is the historical count by SAM.gov set-aside value (null and empty mean not given). Counts are for wording relative shares only, never printed.",
+  "A": {
+    "category": "Research and development",
+    "names": ["AC13", "AJ12", "AC12", "AC33", "AC11", "Dual Purpose Weather Forecasting Solution", "Atomically Precise Molecules (APM)", "2026 Distributed Wind Turbine Competitiveness Improvement Project", "Receive Only Antennas for Antarctic Polar Orbiting Satellites", "High Power Microwave Engineering Services", "Young Faculty Award (YFA) 2027"],
+    "setaside": {"null": 114, "NONE": 65, "SBA": 17, "": 3, "SDVOSBC": 1},
+    "total": 200
+  },
+  "B": {
+    "category": "Special studies and analyses",
+    "names": ["B510", "B529", "B599", "B533", "B504", "Environmental Disposal Liabilities Survey", "DNA sequencing and bioinformatics services", "Water Sampling Services", "Stable Isotope Sample Analysis", "Chemical Nutrient Analysis Service for Combat Feeding Division (CFD)", "Scientific Consulting Services for the Brown Tree Snake", "Insurance Rate Survey Subscription"],
+    "setaside": {"SBA": 26, "null": 23, "NONE": 16, "SDVOSBC": 4, "": 4, "8AN": 1, "WOSB": 1},
+    "total": 75
+  },
+  "C": {
+    "category": "Architect and engineering services",
+    "names": ["C219", "C211", "C1DA", "C1AA", "C222", "Bridge & Structures, Dam Design and Investigation Studies AE", "Construction Inspection Services", "Cost Engineering and Related Services", "IDIQ AE Surveying and Mapping Services", "Renovate Specialty Clinics on 2nd", "Building 19 Crane Rail Assessment"],
+    "setaside": {"null": 31, "SBA": 18, "NONE": 18, "SDVOSBC": 10, "8A": 3, "SBP": 2, "": 2, "EDWOSB": 1, "SDVOSBS": 1},
+    "total": 86
+  },
+  "D": {
+    "category": "IT and telecommunications",
+    "names": ["DG11", "DA01", "DA10", "DG01", "DG10", "Blue Force Tracker (BFT) Satellite Communications Services Contract", "36 CONS/CPTS WIFI", "Asana Enterprise Renewal", "AI tool for Medication Reconciliation and Clinical Review", "Enterprise Cloud Support Services", "ABMC FY26 Cloud Backup and Recovery Services for MSFT365 and Azure", "Dedicated WIFI Internet Connectivity", "Cable and Internet for FSGA & HAAF"],
+    "setaside": {"NONE": 95, "null": 84, "": 84, "SBA": 79, "SDVOSBC": 9, "8A": 6, "WOSB": 4, "ISBEE": 3, "SBP": 2, "8AN": 1, "HZC": 1, "BICiv": 1},
+    "total": 369
+  },
+  "F": {
+    "category": "Natural resources management",
+    "names": ["F108", "F999", "F103", "F014", "F099", "Asbestos Removal and Disposal", "Building 269 Mold Remediation Services", "2027 Timber Harvest Arnold AFB, TN", "Groundwater Monitoring in Wabasha County, MN", "Algaecide Application in Marion Reservoir", "Longleaf Timber Stand Improvement", "FY27 Botany Surveys"],
+    "setaside": {"SBA": 80, "null": 37, "": 14, "SDVOSBC": 12, "NONE": 8, "ISBEE": 2, "SBP": 2, "WOSB": 1, "8A": 1},
+    "total": 157
+  },
+  "G": {
+    "category": "Social services",
+    "names": ["G004", "G002", "G003", "G001", "G009", "Juvenile Services within the area of Garza County, Texas", "Catholic Priest Service", "Lifeguard Services at Patrick Space Force Base", "Mortuary Services", "Dyess AFB Sports Officials", "Third Party Liability (TPL) Insurance for All Embassy Vehicles (OFV)"],
+    "setaside": {"NONE": 34, "null": 33, "SBA": 32, "": 14, "ISBEE": 1},
+    "total": 114
+  },
+  "H": {
+    "category": "Quality control, testing and inspection",
+    "names": ["H399", "H999", "H342", "H312", "H112", "Fire Alarm Maintenance and Inspection", "Pallet Rack Inspection", "Rope Access Inspection - Devils Kitchen Dam", "Hydrostatic Testing", "Fall Protection Inspection", "Maintenance Service for Portable Fire Extinguishers"],
+    "setaside": {"SDVOSBC": 43, "SBA": 36, "NONE": 31, "null": 25, "": 19, "LAS": 1, "8AN": 1, "ISBEE": 1, "VSA": 1},
+    "total": 158
+  },
+  "J": {
+    "category": "Equipment maintenance, repair and rebuilding",
+    "names": ["J065", "J059", "J066", "J999", "Alcon Centurion System Maintenance", "Anesthesia Gas Modules Services", "Conveyor Belt Maintenance and Repair Service", "Annual Service Contract with 4 option years on a flow cytometer system", "CGC Hollyhock Drydock", "Boat Davit OEM Service", "2-Way Radio Maintenance for Salisbury Network"],
+    "setaside": {"null": 339, "SBA": 328, "NONE": 226, "": 87, "SDVOSBC": 85, "8A": 8, "ISBEE": 7, "SBP": 6, "WOSB": 5, "SDVOSBS": 3, "VSA": 3, "8AN": 2, "HZC": 1, "BICiv": 1},
+    "total": 1101
+  },
+  "K": {
+    "category": "Equipment modification",
+    "names": ["K016", "K023", "K063", "K058", "Overhaul of the AH-64 Apache Housing Assy, Pitch M/R", "4,000-Gallon Water Tender Unit", "Navy Shore Sustainment Support (N3S)", "USCG Shipboard C5I Readiness, Integration, Technical Services"],
+    "setaside": {"SBA": 15, "null": 8, "NONE": 6, "8A": 1},
+    "total": 30
+  },
+  "L": {
+    "category": "Technical representative services",
+    "names": ["L099", "L016", "L063", "L049", "Physical Security Equipment Maintenance and Testing", "On-Site Inscription Services at Quantico and Culpeper NCs"],
+    "setaside": {"SBA": 11, "NONE": 5, "null": 2, "": 1},
+    "total": 19
+  },
+  "M": {
+    "category": "Operation of government-owned facilities",
+    "names": ["M1FD", "M1NA", "M1GC", "Fort Rucker, AL Full Food Service", "Full Food Service for FLETC, Glynco, GA.", "Cafeteria & Food Truck Services - DLA Susquehanna", "Fort Hood GOCO Aircraft & Ground Fuel Services", "Government Owned, Contractor Operated Services at Incirlik, Turkey"],
+    "setaside": {"SBA": 26, "NONE": 23, "null": 21, "SDVOSBC": 9, "": 3, "8A": 3, "SDVOSBS": 1, "HZC": 1},
+    "total": 87
+  },
+  "N": {
+    "category": "Equipment installation",
+    "names": ["N063", "N059", "N041", "N061", "Ted Stevens Center (TSC) Security System Installation", "Cable Fiber Install ATC Tower Dobbins ARB", "Duct-Less HVAC Installation", "Womble Work Center Fiber Optic Installation", "Buckley SFB - BDOC Chiller Replacement", "Joint Region Marianas Audio Visual (AV) Refresh"],
+    "setaside": {"SBA": 50, "null": 21, "NONE": 11, "SDVOSBC": 9, "": 5},
+    "total": 96
+  },
+  "P": {
+    "category": "Salvage services",
+    "names": ["P100", "P400", "P500", "P999", "Facility Scrap and Recycling Services", "Demolish Dormitory 2425", "Lambert International Airport Demolition (St. Louis, MO)", "Silver Reutilization and Account Maintenance Service", "Disposal of Lumber"],
+    "setaside": {"SBA": 9, "null": 5, "NONE": 2},
+    "total": 16
+  },
+  "Q": {
+    "category": "Medical services",
+    "names": ["Q301", "Q201", "Q999", "Q522", "Laboratory Support Services", "Flatwoods JCC Medical Services", "ICE Teleradiology Services", "Peritoneal Dialysis Home Delivery Service", "MAMC Newborn Screening Services", "Managed Teleradiology Services - Phoenix Area IHS - SDVOSB", "Fort Hall Service Unit Medical Support Services"],
+    "setaside": {"null": 39, "SBA": 39, "": 33, "NONE": 29, "SDVOSBC": 18, "ISBEE": 14, "BICiv": 5, "IEE": 4, "8A": 3},
+    "total": 184
+  },
+  "R": {
+    "category": "Professional, administrative and management support",
+    "names": ["R499", "R425", "R408", "R699", "Artifact Conservation Project Coordinator", "Amphibious/CVN Engineering and Ship Control Systems", "Code 08 Financial Support Services", "Financial and Administrative Support Services", "Assistant Criminal Analyst (ACA) Services"],
+    "setaside": {"null": 169, "SBA": 157, "NONE": 134, "": 36, "SDVOSBC": 31, "8A": 26, "WOSB": 7, "ISBEE": 6, "SBP": 4, "BICiv": 2, "IEE": 1, "SDVOSBS": 1, "LAS": 1},
+    "total": 575
+  },
+  "S": {
+    "category": "Utilities and housekeeping",
+    "names": ["S201", "S208", "S205", "S218", "Cottonwood Field Office Janitorial", "Alaska National Cemeteries Grounds Maintenance", "Base-wide Refuse Collection/Disposal and Recycling Services", "Hill AFB Snow Removal BPA", "Ballfield Maintenance", "Fort Drum Snow Removal"],
+    "setaside": {"SBA": 264, "null": 108, "NONE": 82, "SDVOSBC": 60, "": 37, "8A": 13, "ISBEE": 10, "HZC": 9, "IEE": 3, "SDVOSBS": 3, "WOSB": 3, "VSA": 1, "BICiv": 1},
+    "total": 594
+  },
+  "T": {
+    "category": "Photographic, mapping, printing and publication services",
+    "names": ["T001", "T011", "T099", "T006", "Census Envelopes", "Full Color Business Cards.", "Instructions for Forms 1040 and 1040-SR", "1/75 Drone Filming", "Labels on Synthetic Substrates.", "Visual Information Services"],
+    "setaside": {"null": 29, "NONE": 10, "SBA": 9, "ISBEE": 2, "WOSB": 1, "": 1},
+    "total": 52
+  },
+  "U": {
+    "category": "Education and training",
+    "names": ["U099", "U009", "U008", "U006", "10th SFG Advanced Cold Weather Training", "DRI International Business Continuity Training Courses", "Leadership Development Program Services", "Cosmetology Vocational Training Instructor FMC Carswell, TX", "JBER TCCC Training Services"],
+    "setaside": {"SBA": 54, "NONE": 50, "null": 42, "SDVOSBC": 9, "8A": 5, "": 5, "WOSB": 3, "ISBEE": 1},
+    "total": 169
+  },
+  "V": {
+    "category": "Transportation, travel and relocation",
+    "names": ["V124", "V231", "V112", "V221", "30-Day Dry Cargo Time Charter", "Beale AFB Lodging BPA", "Courier Services, Wright Patterson AFB", "Emergency Aeromedical Evacuation Services", "Drayage Services Germany", "Commercial Lodging for the 433rd Airlift Wing"],
+    "setaside": {"null": 79, "SBA": 74, "NONE": 69, "SDVOSBC": 9, "": 5, "HZS": 1},
+    "total": 237
+  },
+  "W": {
+    "category": "Equipment lease or rental",
+    "names": ["W099", "W065", "W023", "W085", "Crane Rental Services", "Mobile CT Scanner for Longview TX VA Medical CBOC", "15 Passenger Van Rentals", "Portable Restrooms & Hand Washing Stations, with servicing", "Critical Care Hospital Bed Rentals (Hill-Rom OR EQUAL)", "500 kW and 350 kW Standby Emergency Diesel Generator Rental"],
+    "setaside": {"SBA": 70, "NONE": 35, "null": 22, "SDVOSBC": 10, "": 8, "SBP": 2, "LAS": 1, "BICiv": 1, "SDVOSBS": 1},
+    "total": 150
+  },
+  "X": {
+    "category": "Facility lease or rental",
+    "names": ["X1AA", "X1DB", "X1AB", "X1PZ", "Armed Forces Career Center - York PA", "Lease Medical Space, 19,000 ABOA", "Hotel and conference services for CLDC", "Lease for Office Space - 2166 Sq Ft Required", "Anchorage Air Force Reserve Recruiting Office", "Conference Support Services in Bucharest, Romania"],
+    "setaside": {"null": 141, "NONE": 56, "": 23, "SBA": 13, "SDVOSBC": 4, "LAS": 1, "IEE": 1, "SDVOSBS": 1, "8AN": 1},
+    "total": 241
+  },
+  "Y": {
+    "category": "Construction of structures and facilities",
+    "names": ["Y1JZ", "Y1PZ", "Y1LB", "Y1DA", "Davis Building Rehabilitation", "Coastwide Beach and Dune Ecosystem Restoration", "Cisco Branch Ontonagon River Bridge Replacement", "Fort Yates Pharmacy USP Renovation", "Emergency Operations Center Savannah River Site", "Administrative Parking Lot Repairs"],
+    "setaside": {"null": 200, "SBA": 149, "NONE": 65, "SDVOSBC": 57, "": 28, "8A": 7, "ISBEE": 5, "HZC": 4, "WOSB": 4, "SBP": 2, "SDVOSBS": 2},
+    "total": 523
+  },
+  "Z": {
+    "category": "Maintenance, repair or alteration of real property",
+    "names": ["Z2JZ", "Z1DA", "Z2AA", "Z2DA", "Air Compressor Relocation", "Dock and Deck Plate Repair", "Building 262 Renovation, FLETC Glynco, Georgia", "Increase Emergency Power", "Albeni Falls Dam Breakroom Upgrade", "641 Replace Lighting"],
+    "setaside": {"SBA": 376, "null": 232, "SDVOSBC": 107, "NONE": 54, "": 36, "8A": 21, "WOSB": 9, "HZC": 9, "VSA": 6, "ISBEE": 6, "SDVOSBS": 4, "LAS": 3, "SBP": 1, "EDWOSB": 1},
+    "total": 865
+  },
+  "guides-index": {
+    "names": ["What is an NSN?", "Federal supply class (FSC) and group (FSG)", "AMC and AMSC codes", "What is a CAGE code?", "How to bid on DIBBS", "How to get the drawings for a DLA solicitation", "How to follow parts, suppliers and solicitations", "Glossary"]
+  }
+}

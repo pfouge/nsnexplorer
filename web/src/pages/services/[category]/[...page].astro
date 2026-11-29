@@ -4,6 +4,7 @@
 // open/[fsc].astro's filter-rail + card-grid pattern with filters tuned for
 // service work: closing window, set-aside, agency, service code.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
 import { LISTING_MIN_ITEMS, isIndexableListing } from '../../../lib/index-policy';
 import Pager from '../../../components/Pager.astro';
 import { SITE_URL } from '../../../consts';
@@ -128,6 +129,8 @@ const stateMapModel = showCharts ? stateModel(allNotices) : null;
     <h1>{h1}</h1>
     <p class="lede">{subline}</p>
   </header>
+
+  {page === 1 && !isOther && <PageIntro id={key.toUpperCase()} heading={`About ${serviceCategoryNameInline(key)} notices`} />}
 
   {(setasideModel || stateMapModel) && (
     <div class="viz-grid" style="margin-top:1.6rem;">

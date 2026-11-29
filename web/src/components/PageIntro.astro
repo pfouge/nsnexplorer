@@ -1,0 +1,17 @@
+---
+// PageIntro.astro: the hand-written introduction for a listing or hub page whose own text would
+// otherwise fall under the floor (lib/ads-config.ts MIN_OWN_WORDS). The text lives in
+// lib/service-intros.json, keyed by service category letter (or "guides-index"), written from that
+// page's own data and checked by scripts/check-intros.mjs (no repeated sentences across pages, no
+// shared seven-word runs on more than three pages, every named code or title in that page's facts).
+import intros from '../lib/service-intros.json';
+interface Props { id: string; heading?: string }
+const { id, heading } = Astro.props;
+const paras = (intros as Record<string, string[]>)[id] ?? null;
+---
+{paras && (
+  <section class="page-intro">
+    {heading && <h2 class="section-title">{heading}</h2>}
+    {paras.map((p) => <p class="gloss">{p}</p>)}
+  </section>
+)}

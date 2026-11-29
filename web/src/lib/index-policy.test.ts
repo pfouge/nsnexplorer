@@ -67,3 +67,13 @@ test('the page templates and the sitemap queries use the policy, not their own t
   assert.match(data, /indexablePartSql\('COALESCE\(p\.c, 0\)', 'COALESCE\(s\.c, 0\)'\)/);
   assert.match(data, /HAVING \$\{indexableSupplierSql\('count\(\*\)'\)\}/);
 });
+
+test('every service category and the guides index has a three-paragraph introduction', () => {
+  const intros = JSON.parse(fs.readFileSync(new URL('./service-intros.json', import.meta.url), 'utf8')) as Record<string, string[]>;
+  for (const k of [...'ABCDFGHJKLMNPQRSTUVWXYZ'].concat('guides-index')) {
+    assert.ok(Array.isArray(intros[k]) && intros[k].length === 3, k);
+    const words = intros[k].join(' ').split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 175 && words <= 215, `${k}: ${words} words`);
+    assert.doesNotMatch(intros[k].join(' '), /[–—]/, `${k}: dash`);
+  }
+});
