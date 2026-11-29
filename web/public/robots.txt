@@ -2,8 +2,8 @@ User-agent: *
 Allow: /
 # Sign-in routes and the account API are not content (the watchlist pages carry noindex).
 Disallow: /auth/
-Disallow: /api/me
-Disallow: /api/account/
+# API endpoints answer one query each; nothing there is a page to index.
+Disallow: /api/
 # Search result pages are one per query, so there is nothing to index there.
 Disallow: /search/
 
@@ -41,6 +41,7 @@ Disallow: /
 User-agent: Reflectionbot
 Disallow: /
 
+Sitemap: https://nsnexplorer.com/sitemap.xml
 Sitemap: https://nsnexplorer.com/sitemap-index.xml
 Sitemap: https://nsnexplorer.com/sitemap-nsn-index.xml
 Sitemap: https://nsnexplorer.com/sitemap-entities.xml

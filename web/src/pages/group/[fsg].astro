@@ -67,8 +67,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout
-  ads={!bare && department.fscs.length > 0}
+<BaseLayout kind="listing"
   noindex={bare ? 'follow' : undefined}
   title={title}
   description={description}

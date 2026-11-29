@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DbUnavailableError } from '../../lib/http';
 import NsnPriceHistory from '../../components/viz/NsnPriceHistory.astro';
 import NsnPriceByQty from '../../components/viz/NsnPriceByQty.astro';
 import NsnAwardCalculator from '../../components/viz/NsnAwardCalculator.astro';
@@ -81,6 +82,8 @@ let marks = new Map<string, ParentMark>();
 try {
   page = await loadNsnPage(sql, nsnCode);
   if (page) marks = await loadParentMarks(sql, collectCages(page));
+} catch (err) {
+  throw new DbUnavailableError('nsn', err);
 } finally {
   await sql.end({ timeout: 1 }).catch(() => {});
 }
@@ -299,7 +302,7 @@ const datasetSchema = {
 };
 ---
 
-<BaseLayout
+<BaseLayout kind="item"
   title={title}
   description={description}
   pageType="ItemPage"

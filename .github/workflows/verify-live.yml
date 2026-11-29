@@ -1,0 +1,38 @@
+name: Verify live site
+
+# After each production deploy, read the live HTML the way Google will and check the AdSense and
+# index rules (web/scripts/verify-live.mjs): ads.txt, the ad tag only on indexable content pages,
+# consent defaults first, no ad units while they are off, thin pages noindex, retired part URLs 410,
+# every sitemap URL indexable with enough of its own text. A failure turns this check red; it does
+# not undo the deploy. Reads the database only to pick example pages.
+on:
+  workflow_run:
+    workflows: ['Deploy web']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Site to check'
+        default: https://nsnexplorer.com
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install pg
+        run: npm install --no-save --no-package-lock pg@8 --prefix web/scripts
+      - name: Wait for the edge to settle
+        if: github.event_name == 'workflow_run'
+        run: sleep 300
+      - name: Verify
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: node --experimental-strip-types web/scripts/verify-live.mjs "${{ inputs.base || 'https://nsnexplorer.com' }}"

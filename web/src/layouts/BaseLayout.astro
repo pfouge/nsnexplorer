@@ -11,7 +11,7 @@ import FreshnessStrip from '../components/viz/FreshnessStrip.astro';
 import { SITE_NAME } from '../consts';
 import { ACCOUNTS_ENABLED } from '../lib/account';
 import { adsEnabled } from '../lib/ads';
-import { ADSENSE_CLIENT } from '../lib/ads-config';
+import { ADSENSE_CLIENT, AD_UNITS_ON, type PageKind } from '../lib/ads-config';
 import { CONSENT_COUNTRIES } from '../lib/consent';
 
 interface Props {
@@ -30,21 +30,21 @@ interface Props {
   /** Show the moving demand tape under the header (home and the open-demand hub only). */
   tape?: boolean;
   /**
-   * Advertising opt-in, false unless a page sets it. Only the home page, guides, the methodology
-   * page, class, group, catalog and browse listings and agency pages pass true, and only when
-   * they have content to show (an error or empty state passes false). noindex pages never
-   * get the ad tag even if they pass true. See lib/ads-config.ts.
+   * What this page is (lib/ads-config.ts PageKind). Written into the page as
+   * <meta name="nsn:page">; decides whether the AdSense script loads (indexable content pages
+   * only, never legal, contact, search, not-found, embed or account pages, never noindex pages).
    */
-  ads?: boolean;
+  kind: PageKind;
 }
 
-const { tape = false, ads = false, ...seoProps } = Astro.props;
+const { tape = false, kind, ...seoProps } = Astro.props;
 
-// Advertising (Google AdSense). The publisher id and the in-page unit flag live in
-// lib/ads-config.ts, the one switch file. The verification meta tag and the AdSense script
-// render only in production builds, only on pages that pass ads={true}, and never on noindex
-// pages (lib/ads.ts). public/ads.txt carries the same publisher id.
-const adsOn = adsEnabled({ client: ADSENSE_CLIENT, prod: import.meta.env.PROD, ads, noindex: seoProps.noindex });
+// Advertising (Google AdSense): lib/ads-config.ts holds the publisher id, the unit flag and the
+// page-kind rule. The verification meta and the AdSense script render only in production builds,
+// only on indexable content pages. public/ads.txt carries the same publisher id.
+const adsOn = adsEnabled({ client: ADSENSE_CLIENT, prod: import.meta.env.PROD, kind, noindex: seoProps.noindex });
+// AdSlot components (layout and page) read this: units render only where the tag loads.
+(Astro.locals as { adUnits?: boolean }).adUnits = adsOn && AD_UNITS_ON;
 // Consent Mode v2 defaults: denied in the EEA, UK and Switzerland until the visitor allows analytics.
 const CONSENT_REGIONS = [...CONSENT_COUNTRIES];
 const year = new Date().getFullYear();
@@ -91,29 +91,6 @@ const secondary = allLinks.filter((l) => !l.primary);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#FFFFFF" />
-    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline>
-      // Set theme before first paint. Light is the default for everyone; dark
-      // only when the visitor chose it with the header toggle (stored locally).
-      (() => {
-        document.documentElement.classList.add('js'); // folds hide rows only when a script can open them
-        let dark = false;
-        try { dark = localStorage.getItem('theme') === 'dark'; } catch {}
-        if (dark) document.documentElement.dataset.theme = 'dark';
-        const m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', dark ? '#0F1215' : '#FFFFFF');
-      })();
-    </script>
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <SEO {...seoProps} />
-
     <!-- Google Consent Mode v2 defaults. Must stay above every Google tag. Two default commands:
          the first, with no region, denies the three advertising signals everywhere (no ads are
          shown yet and no advertising cookie is set); the second denies all four signals,
@@ -137,6 +114,30 @@ const secondary = allLinks.filter((l) => !l.primary);
         wait_for_update: 500,
       });
     </script>
+    <meta name="nsn:page" content={kind} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Set theme before first paint. Light is the default for everyone; dark
+      // only when the visitor chose it with the header toggle (stored locally).
+      (() => {
+        document.documentElement.classList.add('js'); // folds hide rows only when a script can open them
+        let dark = false;
+        try { dark = localStorage.getItem('theme') === 'dark'; } catch {}
+        if (dark) document.documentElement.dataset.theme = 'dark';
+        const m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#0F1215' : '#FFFFFF');
+      })();
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <SEO {...seoProps} />
+
     {adsOn && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
     {adsOn && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossorigin="anonymous"></script>}
 
@@ -384,5 +385,24 @@ const secondary = allLinks.filter((l) => !l.primary);
       // script for this one and left the shell (search, menu, tabs) out of every page.
       import '../scripts/account.ts';
     </script>
+    {adsOn && AD_UNITS_ON && (
+      <script is:inline>
+        // One push per rendered unit. A unit whose ad never arrives (script blocked, or nothing to
+        // show) is hidden so no empty labelled box is left behind.
+        (function () {
+          var units = document.querySelectorAll('.ad-slot[data-on]');
+          for (var i = 0; i < units.length; i++) {
+            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+          }
+          window.addEventListener('load', function () {
+            setTimeout(function () {
+              for (var j = 0; j < units.length; j++) {
+                if (!units[j].querySelector('ins[data-adsbygoogle-status]')) units[j].hidden = true;
+              }
+            }, 3000);
+          });
+        })();
+      </script>
+    )}
   </body>
 </html>

@@ -429,8 +429,12 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: var(--s6) 0; }
 
 /* ---- Ad positions: designed into the layout, in source order. While ads are off they render nothing. ---- */
 .ad-slot { display: none; }
-.ad-slot[data-on] { display: block; min-height: var(--ad-h, 280px); margin: var(--s6) 0; }
-.ad-slot[data-on]::before { content: "Advertisements"; display: block; font-size: var(--t-small); color: var(--text-3); margin-bottom: var(--s1); }
+.ad-slot[data-on] { display: block; min-height: calc(var(--ad-h, 280px) + 1.5rem); margin: var(--s6) 0; }
+.ad-slot .ad-label { margin: 0 0 var(--s1); font-size: var(--t-small); line-height: 1.2; color: var(--text-3); text-transform: none; }
+.ad-slot ins.adsbygoogle { display: block; width: 100%; min-height: var(--ad-h, 280px); }
+/* A unit Google leaves unfilled, or whose script never ran (hidden by BaseLayout), takes no space. */
+.ad-slot[hidden], .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+@media print { .ad-slot { display: none; } }
 
 /* ---- Footer ---- */
 footer.site { background: var(--surface); color: var(--text-2); margin-top: var(--s7); padding-block: var(--s7) var(--s6); font-size: var(--t-small); line-height: var(--lh-small); border-top: 1px solid var(--line); }

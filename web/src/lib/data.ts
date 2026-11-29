@@ -28,7 +28,7 @@ import type { RepeatRow, StateCount, WeekCount, WinnerRow } from './viz-class';
 import type { ClassActionSummary } from './class-actions';
 import { loadContractActions } from './class-actions-db';
 import { NOT_CEILING_PRICE_POINT_SQL, NOT_CONTRACT_CEILING_SQL } from './contract-ceiling';
-import { indexablePartSql } from './index-policy';
+import { indexablePartSql, indexableSupplierSql } from './index-policy';
 
 export * from './shared';
 export type { ServiceNotice } from './services';
@@ -240,7 +240,11 @@ export function loadEntitySitemapPaths(): Promise<string[]> {
       const pool = await openPool();
       try {
         const [sup, sols] = await Promise.all([
-          pool.query<{ cage: string }>(`SELECT DISTINCT cage FROM pub.price_points WHERE cage IS NOT NULL ORDER BY cage`),
+          // Suppliers that pass lib/index-policy.ts isIndexableSupplier (priced purchases, ceilings excluded).
+          pool.query<{ cage: string }>(
+            `SELECT pp.cage FROM pub.price_points pp WHERE pp.cage IS NOT NULL AND ${NOT_CEILING_PRICE_POINT_SQL}
+             GROUP BY pp.cage HAVING ${indexableSupplierSql('count(*)')} ORDER BY pp.cage`
+          ),
           pool.query<{ sol_number: string }>(
             // Open, and the part has a priced purchase (lib/index-policy.ts isIndexableSolicitation).
             `SELECT s.sol_number FROM pub.solicitations s

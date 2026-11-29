@@ -62,8 +62,7 @@ const sources = [
 ].map((s) => ({ label: s.pageDate ? `${s.label} (page dated ${s.pageDate})` : s.label, url: s.url }));
 ---
 
-<BaseLayout
-  ads={true}
+<BaseLayout kind="guide"
   title={title}
   description={description}
   ogType="article"

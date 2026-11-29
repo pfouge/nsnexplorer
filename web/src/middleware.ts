@@ -6,6 +6,7 @@ import { defineMiddleware } from 'astro:middleware';
 import { EMBED_CSP, SITE_CSP, isEmbedPath } from './lib/csp';
 import { isAccountPath } from './lib/account';
 import { NSN_PAGE_PATH } from './lib/index-policy';
+import { DbUnavailableError } from './lib/http';
 
 const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
@@ -82,8 +83,10 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   let res: Response;
   try {
     res = await next();
-  } catch {
-    res = new Response(null, { status: 500 });
+  } catch (err) {
+    // A page that could not read the database (lib/http.ts DbUnavailableError), or any throw on a
+    // database route, is a temporary failure: 503 with Retry-After, never a bare 500.
+    res = err instanceof DbUnavailableError || dbRoute ? unavailablePage() : new Response(null, { status: 500 });
   }
   // A well-formed part URL that is not in the catalog (the part was dropped, or never had buying
   // activity) answers 410 Gone, not 404: Search Console listed hundreds of such part URLs as

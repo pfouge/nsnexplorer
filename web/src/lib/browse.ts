@@ -3,6 +3,7 @@
 // already-loaded SiteData; no I/O here.
 
 import { classTotals, nsnRecords, type ClassLevelActions } from './class-totals';
+import { LISTING_MIN_ITEMS } from './index-policy';
 import { materialFamily, type MaterialFamily } from './material-family';
 import {
   competitionOf,
@@ -200,7 +201,7 @@ export function fsgName(fsg: string): string {
 }
 
 /** Fewer tracked parts than this and a group page has nothing of its own to say. */
-export const BARE_GROUP_MAX_NSNS = 50;
+export const BARE_GROUP_MAX_NSNS = LISTING_MIN_ITEMS.groupParts;
 
 /**
  * True for a group page that should be noindex (and out of the sitemap, with no ad tag): the
