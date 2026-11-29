@@ -14,6 +14,8 @@ import GroupTabs from '../../components/GroupTabs.astro';
 import DensityToggle from '../../components/DensityToggle.astro';
 import '../../styles/supplier.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DbUnavailableError } from '../../lib/http';
+import { isIndexableSupplier } from '../../lib/index-policy';
 import CiteThis from '../../components/CiteThis.astro';
 import Follow from '../../components/Follow.astro';
 import SupplierMonthly from '../../components/viz/SupplierMonthly.astro';
@@ -77,6 +79,8 @@ const partsQuery = parsePartsQuery(Astro.url.searchParams.get('class'), Astro.ur
 let page;
 try {
   page = await loadSupplierPage(sql, parsed.cage, partsQuery);
+} catch (err) {
+  throw new DbUnavailableError('supplier', err);
 } finally {
   await sql.end({ timeout: 1 }).catch(() => {});
 }
@@ -228,14 +232,14 @@ const breadcrumbs = [
 const removalMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Supplier profile: CAGE ${cage}`)}`;
 ---
 
-<BaseLayout
+<BaseLayout kind="item"
   title={title}
   description={description}
   pageType="ProfilePage"
   canonicalUrl={canonicalUrl}
   breadcrumbs={breadcrumbs}
   extraSchema={[orgSchema]}
-  noindex={partsFiltered ? 'follow' : undefined}
+  noindex={partsFiltered || !isIndexableSupplier({ awards }) ? 'follow' : undefined}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a> › <a href="/supplier/">Suppliers</a> › {heading}

@@ -31,6 +31,24 @@ const pruneNoindexFromSitemap = () => ({
         if (out !== xml) fs.writeFileSync(file, out);
       }
       logger.info(`sitemap: dropped ${dropped} noindex page(s)`);
+
+      // /sitemap.xml: one sitemap index over every urlset file the build wrote (the static pages,
+      // the part pages and the entity pages), so a crawler or the live verifier can walk the whole
+      // site from one URL. Nested indexes are not allowed, so it lists the urlset files directly.
+      const urlsets = fs
+        .readdirSync(dist)
+        .filter((n) => /^sitemap-(\d+|nsn-\d+|entities(-\d+)?)\.xml$/.test(n))
+        .filter((n) => fs.readFileSync(path.join(dist, n), 'utf8').includes('<urlset'))
+        .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+      if (urlsets.length === 0) throw new Error('sitemap.xml: the build wrote no sitemap files');
+      const now = new Date().toISOString();
+      fs.writeFileSync(
+        path.join(dist, 'sitemap.xml'),
+        '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          urlsets.map((n) => `<sitemap><loc>https://nsnexplorer.com/${n}</loc><lastmod>${now}</lastmod></sitemap>`).join('\n') +
+          '\n</sitemapindex>\n'
+      );
+      logger.info(`sitemap.xml: ${urlsets.length} files (${urlsets.join(', ')})`);
     },
   },
 });

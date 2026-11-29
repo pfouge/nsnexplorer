@@ -8,6 +8,7 @@
 // expired, ...) and both sources (dibbs_rfq, sam_gov), so the "closes in N
 // days" countdown is computed per request, not at build time.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DbUnavailableError } from '../../lib/http';
 import CiteThis from '../../components/CiteThis.astro';
 import Follow from '../../components/Follow.astro';
 import BidCalculator from '../../components/BidCalculator.astro';
@@ -48,6 +49,8 @@ let marks = new Map<string, ParentMark>();
 try {
   page = await loadSolicitationPage(sql, solParam);
   if (page) marks = await loadParentMarks(sql, collectCages(page));
+} catch (err) {
+  throw new DbUnavailableError('solicitation', err);
 } finally {
   await sql.end({ timeout: 1 }).catch(() => {});
 }
@@ -118,7 +121,7 @@ const primaryLabel = isOpen
   : `View the official record at ${sourceName} →`;
 ---
 
-<BaseLayout
+<BaseLayout kind="item"
   title={title}
   description={description}
   pageType="WebPage"

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { adsEnabled, ADSENSE_CLIENT_RE } from './ads.ts';
-import { ADSENSE_CLIENT, AD_UNITS_ON, AD_SLOTS } from './ads-config.ts';
+import { ADSENSE_CLIENT, ADS_TXT_LINE, AD_LABEL, AD_UNITS_ON, AD_SLOTS, NO_AD_KINDS, adTagAllowed, adUnitsAllowed } from './ads-config.ts';
 import { CONSENT_COUNTRIES, consentRequired } from './consent.ts';
 import { SITE_CSP, EMBED_CSP } from './csp.ts';
 
@@ -15,75 +15,104 @@ const FAKE = 'ca-pub-' + '1234567890'.repeat(2).slice(0, 16);
 // text does not match a search for it.
 const FORBIDDEN = 'pub-' + '7904' + '1739' + '8827' + '1272';
 
-test('the switch file holds the one publisher id; BaseLayout imports it; units are off', () => {
+test('the switch file holds the one publisher id, the five slot ids and the page-kind rule; units are off', () => {
   assert.ok(ADSENSE_CLIENT_RE.test(ADSENSE_CLIENT));
   assert.notEqual(ADSENSE_CLIENT, 'ca-' + FORBIDDEN);
-  assert.equal(AD_UNITS_ON, false, 'phase 1: no in-page units');
+  assert.equal(AD_UNITS_ON, false, 'units stay off until AdSense shows the site as Ready');
   assert.deepEqual(Object.keys(AD_SLOTS), ['top', 'mid', 'low', 'article', 'multiplex']);
-  for (const v of Object.values(AD_SLOTS)) assert.equal(v, '', 'slot ids are filled in phase 2');
+  for (const v of Object.values(AD_SLOTS)) assert.match(v, /^\d{10}$/);
+  assert.equal(new Set(Object.values(AD_SLOTS)).size, 5);
+  assert.equal(ADS_TXT_LINE, `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`);
   const layout = src('layouts/BaseLayout.astro');
-  assert.match(layout, /import \{ ADSENSE_CLIENT \} from '\.\.\/lib\/ads-config';/);
+  assert.match(layout, /import \{ ADSENSE_CLIENT, AD_UNITS_ON, type PageKind \} from '\.\.\/lib\/ads-config';/);
   assert.doesNotMatch(layout, /const ADSENSE_CLIENT/);
 });
 
 test('ads.txt is the one authorised-seller line for the same publisher id', () => {
   const txt = fs.readFileSync(new URL('../../public/ads.txt', import.meta.url), 'utf8');
-  assert.equal(txt, `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
+  assert.equal(txt, `${ADS_TXT_LINE}\n`);
 });
 
-test('an empty or malformed client never enables ads, whatever the page says', () => {
+test('page-kind rule: indexable content pages only, never legal, contact, search, not-found, embed or account', () => {
+  for (const k of ['home', 'hub', 'listing', 'topic', 'item', 'guide', 'tool', 'about', 'methodology'] as const) {
+    assert.equal(adTagAllowed(k, true), true, k);
+    assert.equal(adTagAllowed(k, false), false, `${k} noindex`);
+  }
+  for (const k of NO_AD_KINDS) assert.equal(adTagAllowed(k, true), false, k);
+  assert.deepEqual([...NO_AD_KINDS].sort(), ['account', 'contact', 'embed', 'legal', 'not-found', 'search']);
+  assert.equal(adUnitsAllowed('home', true), AD_UNITS_ON);
+});
+
+test('an empty or malformed client never enables ads, whatever the page is', () => {
   for (const client of ['', 'pub-1234567890123456', 'ca-pub-123', 'ca-pub-12345678901234567', ' ' + FAKE]) {
-    for (const prod of [true, false]) for (const ads of [true, false]) for (const noindex of [false, true, 'follow'] as const) {
-      assert.equal(adsEnabled({ client, prod, ads, noindex }), false);
+    for (const prod of [true, false]) for (const noindex of [false, true, 'follow'] as const) {
+      assert.equal(adsEnabled({ client, prod, kind: 'home', noindex }), false);
     }
   }
   assert.ok(ADSENSE_CLIENT_RE.test(FAKE));
 });
 
-test('with an id: production only, opted-in pages only, never noindex', () => {
-  assert.equal(adsEnabled({ client: FAKE, prod: true, ads: true, noindex: false }), true);
-  assert.equal(adsEnabled({ client: FAKE, prod: true, ads: true, noindex: undefined }), true);
-  assert.equal(adsEnabled({ client: FAKE, prod: false, ads: true, noindex: false }), false);
-  assert.equal(adsEnabled({ client: FAKE, prod: true, ads: false, noindex: false }), false);
-  assert.equal(adsEnabled({ client: FAKE, prod: true, ads: true, noindex: true }), false);
-  assert.equal(adsEnabled({ client: FAKE, prod: true, ads: true, noindex: 'follow' }), false);
+test('with an id: production only, allowed kinds only, never noindex', () => {
+  assert.equal(adsEnabled({ client: FAKE, prod: true, kind: 'guide', noindex: false }), true);
+  assert.equal(adsEnabled({ client: FAKE, prod: true, kind: 'item', noindex: undefined }), true);
+  assert.equal(adsEnabled({ client: FAKE, prod: false, kind: 'guide', noindex: false }), false);
+  assert.equal(adsEnabled({ client: FAKE, prod: true, kind: 'legal', noindex: false }), false);
+  assert.equal(adsEnabled({ client: FAKE, prod: true, kind: 'item', noindex: true }), false);
+  assert.equal(adsEnabled({ client: FAKE, prod: true, kind: 'listing', noindex: 'follow' }), false);
 });
 
-test('the ads prop defaults to false in BaseLayout', () => {
-  assert.match(src('layouts/BaseLayout.astro'), /const \{ tape = false, ads = false,/);
-});
-
-test('only the allowed page types pass ads, and each of them does', () => {
+test('every BaseLayout page declares a kind, the expected one, and no page passes the old ads prop', () => {
   const pagesDir = new URL('../pages/', import.meta.url).pathname;
   const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-  const withAds = walk(pagesDir)
-    .filter((f) => f.endsWith('.astro'))
-    .filter((f) => /<BaseLayout[^>]*\bads=/s.test(fs.readFileSync(f, 'utf8')))
-    .map((f) => path.relative(pagesDir, f).split(path.sep).join('/'))
-    .sort();
-  const guides = fs.readdirSync(path.join(pagesDir, 'guides')).filter((f) => f.endsWith('.astro')).map((f) => `guides/${f}`);
-  const expected = [
-    'index.astro', ...guides, 'methodology.astro', 'catalog.astro', 'browse.astro', 'group/[fsg].astro', 'fsc/[fsc]/[...page].astro',
-    'agencies.astro', 'agency/[slug].astro',
-  ].sort();
-  assert.deepEqual(withAds, expected);
-  // a page passing a plain `true` must be a static content page; listing pages tie it to having content
-  for (const f of withAds.filter((f) => !f.startsWith('guides/') && f !== 'methodology.astro' && f !== 'index.astro')) {
-    assert.doesNotMatch(fs.readFileSync(path.join(pagesDir, f), 'utf8'), /<BaseLayout[^>]*\bads=\{true\}/s, `${f} must not show ads on an empty state`);
+  const expect: Record<string, string> = {
+    'index.astro': 'home', 'about.astro': 'about', 'methodology.astro': 'methodology', 'contact.astro': 'contact',
+    'privacy.astro': 'legal', 'terms.astro': 'legal', '404.astro': 'not-found', 'search.astro': 'search',
+    'watchlist/index.astro': 'account', 'watchlist/shared/index.astro': 'account',
+    'nsn/[nsn].astro': 'item', 'solicitation/[sol].astro': 'item', 'supplier/[cage].astro': 'item',
+  };
+  for (const f of walk(pagesDir).filter((x) => x.endsWith('.astro'))) {
+    const t = fs.readFileSync(f, 'utf8');
+    if (!t.includes('<BaseLayout')) continue;
+    const r = path.relative(pagesDir, f).split(path.sep).join('/');
+    const m = t.match(/<BaseLayout kind="([a-z-]+)"/);
+    assert.ok(m, `${r} declares no kind`);
+    if (expect[r]) assert.equal(m![1], expect[r], r);
+    if (r.startsWith('guides/') && r !== 'guides/index.astro') assert.equal(m![1], 'guide', r);
+    assert.doesNotMatch(t, /<BaseLayout[^>]*\bads=/s, `${r} passes the removed ads prop`);
+  }
+  assert.match(src('layouts/BaseLayout.astro'), /<meta name="nsn:page" content=\{kind\} \/>/);
+  assert.match(src('layouts/EmbedLayout.astro'), /<meta name="nsn:page" content="embed" \/>/);
+});
+
+test('ad slots: prop named position, label exactly "Advertisements", units only where the layout allows them', () => {
+  const slot = src('components/AdSlot.astro');
+  assert.match(slot, /interface Props \{ position: AdPosition/);
+  assert.match(slot, /adUnits === true/);
+  assert.match(slot, /<p class="ad-label">\{AD_LABEL\}<\/p>/);
+  assert.equal(AD_LABEL, 'Advertisements');
+  const pagesDir = new URL('../', import.meta.url).pathname;
+  const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  for (const f of walk(pagesDir).filter((x) => x.endsWith('.astro'))) {
+    const t = fs.readFileSync(f, 'utf8');
+    assert.doesNotMatch(t, /<AdSlot slot=/, `${f}: Astro reserves "slot"`);
+    for (const m of t.matchAll(/<table[\s\S]*?<\/table>/g)) assert.ok(!m[0].includes('<AdSlot'), `${f}: ad slot inside a table`);
+    assert.ok((t.match(/<AdSlot /g) ?? []).length <= 2 || f.endsWith('BaseLayout.astro'), `${f}: at most two in-page slots (the layout adds two)`);
   }
 });
 
-test('the publisher id appears only in the switch file and ads.txt, and the network id nowhere', () => {
-  const roots = [new URL('../', import.meta.url).pathname, new URL('../../public/', import.meta.url).pathname];
-  const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+test('the publisher id appears only in the switch file and ads.txt, and the network id nowhere in the repo', () => {
+  const repo = new URL('../../../', import.meta.url).pathname;
+  const skip = new Set(['node_modules', '.git', 'dist', '.astro', '.wrangler']);
+  const walk = (d: string): string[] =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (skip.has(e.name) ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]));
   const own = ADSENSE_CLIENT.replace(/^ca-/, '');
-  for (const f of roots.flatMap(walk)) {
-    if (!/\.(astro|ts|mjs|js|txt|json|css|html|md)$/.test(f)) continue;
+  for (const f of walk(repo)) {
+    if (!/\.(astro|ts|mjs|js|cjs|txt|json|css|html|md|yml|yaml|sql|sh|py|toml|jsonc)$/.test(f)) continue;
     const t = fs.readFileSync(f, 'utf8');
     assert.ok(!t.includes(FORBIDDEN), `${f} contains the network publisher id`);
     const ids = t.match(/pub-\d{16}/g) ?? [];
     if (f.endsWith(`lib${path.sep}ads-config.ts`) || f.endsWith(`public${path.sep}ads.txt`)) assert.deepEqual([...new Set(ids)], [own], f);
-    else if (!f.endsWith('ads.test.ts')) assert.deepEqual(ids, [], `${f} contains a publisher id`);
+    else if (!f.endsWith('ads.test.ts')) assert.deepEqual(ids.filter((x) => x !== own), [], `${f} contains another publisher id`);
   }
 });
 
@@ -127,6 +156,8 @@ test('Consent Mode v2 defaults sit above every Google tag: ad signals denied eve
   assert.match(block, /wait_for_update: 500/);
   // nothing grants an advertising signal anywhere in the layout
   assert.doesNotMatch(layout, /ad_(storage|user_data|personalization): 'granted'/);
+  // inline first in <head>: before the theme script and the SEO tags
+  assert.ok(def < layout.indexOf('<SEO ') && def < layout.indexOf("localStorage.getItem('theme')"), 'consent defaults run first in head');
   // exactly one config call: one page view per page
   assert.equal(layout.match(/gtag\('config'/g)?.length, 1);
 });

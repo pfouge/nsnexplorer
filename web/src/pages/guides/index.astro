@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_URL } from '../../consts';
+import PageIntro from '../../components/PageIntro.astro';
 
 const title = 'Guides to Selling Parts to the U.S. Government';
 const description =
@@ -64,8 +65,7 @@ const guides = [
 ];
 ---
 
-<BaseLayout
-  ads={true}
+<BaseLayout kind="hub"
   title={title}
   description={description}
   pageType="CollectionPage"
@@ -96,6 +96,8 @@ const guides = [
       </a>
     ))}
   </div>
+
+  <PageIntro id="guides-index" heading="Which guide to read first" />
 
   <section>
     <h2 class="section-title">Looking for the full path?</h2>

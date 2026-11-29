@@ -78,5 +78,5 @@ for sc in b['analytics']:
         print('analytics', sc, r, 'page_views A/B', w['page_views'], v['page_views'], 'config calls', w['config_calls'], v['config_calls'], 'consent cmds B', v['consent_commands'], 'gcs B', [h['gcs'] for h in v['hits']][:3], 'csp errors B', v['csp_errors'])
 PY
 say '```'
-(cd "$B" && node web/scripts/verify-no-ads.mjs web/dist) | tee -a "$W/summary.md"
+(cd "$B/web" && node --experimental-strip-types scripts/verify-build.mjs dist) | tee -a "$W/summary.md"
 pkill -f '[w]rangler' || true; pkill -f '[w]orkerd' || true

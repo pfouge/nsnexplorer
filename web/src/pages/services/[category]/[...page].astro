@@ -4,6 +4,8 @@
 // open/[fsc].astro's filter-rail + card-grid pattern with filters tuned for
 // service work: closing window, set-aside, agency, service code.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { LISTING_MIN_ITEMS, isIndexableListing } from '../../../lib/index-policy';
 import Pager from '../../../components/Pager.astro';
 import { SITE_URL } from '../../../consts';
 import { loadSiteData, formatDate, solicitationLinkLabel, type ServiceNotice } from '../../../lib/data';
@@ -108,13 +110,13 @@ const setasideModel = showCharts ? setasideMix(allNotices) : null;
 const stateMapModel = showCharts ? stateModel(allNotices) : null;
 ---
 
-<BaseLayout
+<BaseLayout kind="listing"
   title={title}
   description={description}
   pageType="CollectionPage"
   canonicalUrl={canonicalUrl}
   breadcrumbs={breadcrumbs}
-  noindex={isOther ? 'follow' : false}
+  noindex={!isOther && isIndexableListing({ page, items: allNotices.length, minItems: LISTING_MIN_ITEMS.serviceNotices }) ? false : 'follow'}
   headLinks={headLinks}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -127,6 +129,8 @@ const stateMapModel = showCharts ? stateModel(allNotices) : null;
     <h1>{h1}</h1>
     <p class="lede">{subline}</p>
   </header>
+
+  {page === 1 && !isOther && <PageIntro id={key.toUpperCase()} heading={`About ${serviceCategoryNameInline(key)} notices`} />}
 
   {(setasideModel || stateMapModel) && (
     <div class="viz-grid" style="margin-top:1.6rem;">

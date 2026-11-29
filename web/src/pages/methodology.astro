@@ -42,8 +42,7 @@ const faq = [
 ];
 ---
 
-<BaseLayout
-  ads={true}
+<BaseLayout kind="methodology"
   title="Methodology: DIBBS, SAM.gov and USAspending Data"
   description="How NSN Explorer builds parts prices and open solicitations from DIBBS, SAM.gov and USAspending records, what each figure means, and how to check any of them."
   canonicalUrl={canonicalUrl}
@@ -195,6 +194,43 @@ const faq = [
       {formatUsd(data.stats.totalDollars + data.stats.totalObligated)} in indexed spend.
       Government-wide long-tail coverage (millions of NSNs) is on the roadmap; see
       <a href="/browse/">/browse/</a> for the current list.
+    </p>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="sources">
+    <h2>Sources at a glance</h2>
+    <ul class="gloss">
+      <li><strong>DIBBS</strong> (the Defense Logistics Agency's bid board): about four in five of the solicitations on the site, and every unit price. Prices come from DIBBS award records only.</li>
+      <li><strong>SAM.gov</strong>: the remaining fifth of the solicitations, all the service notices, and the public attachments listed with them.</li>
+      <li><strong>USAspending</strong>: most of the contract actions (about six in seven); the rest are DIBBS award records.</li>
+      <li><strong>PUB LOG and FLIS</strong> (DLA's public catalog files): part names, characteristics, part numbers and management codes.</li>
+      <li><strong>The CAGE file and SAM.gov entity records</strong>: supplier names, locations and registrations.</li>
+    </ul>
+    <h2>What gets in</h2>
+    <p class="gloss">
+      The catalog holds parts with buying activity on record: a solicitation, an award or a contract action. Classes that
+      hold only services are listed under <a href="/services/">Services</a> instead. Every part, supplier and solicitation
+      on record has a page, but only pages with enough of their own to show are offered to search engines: a part needs
+      at least three priced purchases, or two and a solicitation on record; a supplier needs three priced purchases; a
+      solicitation needs to be open and to have a price history for its part. The others stay reachable from search,
+      class pages and links on this site.
+    </p>
+    <h2>How the data is checked and refreshed</h2>
+    <p class="gloss">
+      Each source is read every day and the site is rebuilt from it; the freshness strip above shows when each one last
+      landed. Every price, quantity and total keeps the address of the government record it came from, and the build
+      stops if a price has no source address. Records that a source withdraws are removed on the next run, and a part
+      that leaves the catalog answers "gone" so search engines drop it.
+    </p>
+    <h2>How the text on this site is written</h2>
+    <p class="gloss">
+      Figures and the sentences that report them (counts, prices, dates, rankings) are produced by code directly from the
+      records, so they change when the data changes. The explanatory text (the guides, this page, the About page and the
+      descriptions on class and group pages) is written by NSN Explorer with the help of an AI writing assistant, then
+      checked against the data and the source documents before it is published. No figure on the site is written by hand
+      or by the assistant; if a sentence and a record disagree, the record is right and we fix the sentence.
     </p>
   </section>
 

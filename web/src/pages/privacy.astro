@@ -7,10 +7,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../consts';
 import { ACCOUNTS_ENABLED } from '../lib/account';
 
-const updated = 'November 24, 2026';
+const updated = 'November 28, 2026';
 ---
 
-<BaseLayout
+<BaseLayout kind="legal"
   title="Privacy Policy"
   description="How NSN Explorer collects, uses, and protects your information, including analytics, advertising, cookies, and accounts."
 >
@@ -183,9 +183,11 @@ const updated = 'November 24, 2026';
   <p>For that review, this is what happens now:</p>
   <ul>
     <li>
-      <strong>Google's AdSense script loads on some pages:</strong> the home page, guides, the
-      methodology page, and category and agency pages. It does not load on legal pages, the contact
-      page, search results, watchlists, or the pages for a single part, supplier or solicitation.
+      <strong>Google's AdSense script loads on content pages</strong> that search engines index:
+      the home page, guides, the about and methodology pages, category, agency and listing pages,
+      tools, and the pages for parts, suppliers and solicitations with enough of their own to show.
+      It does not load on legal pages, the contact page, search results, watchlists, embedded charts
+      or any page kept out of search engines.
     </li>
     <li><strong>No ads are displayed</strong> on any page.</li>
     <li>

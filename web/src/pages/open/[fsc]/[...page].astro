@@ -4,6 +4,7 @@
 // tuned for buying decisions on OPEN solicitations (closing window, quantity,
 // competition, drawing) rather than historic purchase cadence.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LISTING_MIN_ITEMS, isIndexableListing } from '../../../lib/index-policy';
 import SignupForm from '../../../components/SignupForm.astro';
 import Pager from '../../../components/Pager.astro';
 import CiteThis from '../../../components/CiteThis.astro';
@@ -72,8 +73,7 @@ const range = pageRange(allCards.length, page);
 const isOpenCard = (c: ProductCard) => c.openCount > 0;
 const totalOpen = allCards.filter(isOpenCard).length;
 const totals = { open: totalOpen, closed: allCards.length - totalOpen, all: allCards.length };
-// A class with nothing open and only one or two closed solicitations on record is a near-empty
-// page: reachable, but kept out of search indexes and the sitemap (noindex, follow).
+// Listing rule (lib/index-policy.ts): only page 1 of a class with enough solicitations open today is indexable.
 const before = allCards.slice(0, (page - 1) * PAGE_SIZE);
 const beforeOpen = before.filter(isOpenCard).length;
 const offsets = { open: beforeOpen, closed: before.length - beforeOpen, all: before.length };
@@ -187,7 +187,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout
+<BaseLayout kind="listing"
   title={title}
   description={description}
   pageType="CollectionPage"
@@ -196,7 +196,7 @@ const breadcrumbSchema = {
   extraSchema={[breadcrumbSchema]}
   headLinks={headLinks}
   itemList={itemList}
-  noindex={totals.open === 0 && totals.all < 3 ? 'follow' : undefined}
+  noindex={isIndexableListing({ page, items: totals.open, minItems: LISTING_MIN_ITEMS.openSolicitations }) ? undefined : 'follow'}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a> › <a href="/open/">Open demand</a> › {displayName}
