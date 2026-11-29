@@ -22,7 +22,7 @@ export const ADSENSE_CLIENT = 'ca-pub-9671575911691889';
 export const ADS_TXT_LINE = `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`;
 
 /** In-page ad units. Off until AdSense shows the site as Ready (Approval status, not Ads.txt). */
-export const AD_UNITS_ON = false;
+export const AD_UNITS_ON = true;
 
 /** AdSense ad unit ids (Ads > By ad unit), one unit per position so earnings report by position. */
 export const AD_SLOTS = {
