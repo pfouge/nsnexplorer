@@ -1122,6 +1122,20 @@ async function main() {
   } else {
     console.log(`load.mjs: P_CAGE.CSV not found in ${args.dir}, skipping`);
   }
+
+  // Freshness marker (migration 0027). db/freshness.mjs reads this instead of pub.nsns.updated_at,
+  // which the DIBBS loads also touch. Written only when the two core files (names and
+  // characteristics) were present and loaded; any earlier failure throws before this point.
+  if (identificationFile && characteristicsFile) {
+    await getPool().query(
+      `INSERT INTO ops.source_runs (source, last_ok_at, rows_touched) VALUES ('publog', now(), $1)
+       ON CONFLICT (source) DO UPDATE SET last_ok_at = EXCLUDED.last_ok_at, rows_touched = EXCLUDED.rows_touched`,
+      [trackedByNiin.size]
+    );
+    console.log('load.mjs: recorded successful run in ops.source_runs');
+  } else {
+    console.log('::warning::load.mjs: core PUB LOG files missing; run not recorded as successful');
+  }
 }
 
 const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;

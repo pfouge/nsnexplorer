@@ -67,7 +67,9 @@ export const SOURCES = [
     key: 'publog',
     label: 'PUB LOG / FLIS enrichment (publog-nightly)',
     maxAgeHours: 48,
-    sql: `SELECT max(updated_at) FILTER (WHERE characteristics IS NOT NULL) AS last_landed,
+    // last_landed is PUB LOG's own run marker (migration 0027): pub.nsns.updated_at is also
+    // touched by the DIBBS loads, so it read fresh even when PUB LOG had stopped.
+    sql: `SELECT (SELECT last_ok_at FROM ops.source_runs WHERE source = 'publog') AS last_landed,
                  NULL::text AS newest_record, count(*) AS rows,
                  count(*) FILTER (WHERE item_name IS NOT NULL) AS with_item_name,
                  count(*) FILTER (WHERE characteristics IS NOT NULL) AS with_characteristics
