@@ -20,7 +20,9 @@ permissions:
 
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'workflow_dispatch')
+    # Not after the deploys that follow each data lane (event workflow_run, deploy.yml): those
+    # never ran this check before, and it would run several times a day.
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'workflow_dispatch' && github.event.workflow_run.event != 'workflow_run')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
