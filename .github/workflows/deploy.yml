@@ -20,9 +20,25 @@ on:
         description: 'Cloudflare Pages branch to deploy to; anything but main is a preview'
         type: string
         default: main
-  # Reusable by other workflows (e.g. rfq-fast.yml, rfq-reconcile.yml) so
-  # they can trigger a rebuild+deploy right after a fresh ingest, without
-  # duplicating the build/deploy/verify steps below.
+  # The data lanes still `uses:` this file as their last job, but a called run now
+  # builds nothing (see the job's `if:`). Called runs used to share the
+  # deploy-web-main concurrency group, so a newer deploy cancelled an older one
+  # mid-build and the whole data run (ingest-daily, rfq-*, publog-nightly...)
+  # showed as cancelled even though its data had landed. Instead, this
+  # workflow starts itself when one of those lanes completes; superseded
+  # deploys are then cancelled here, in Deploy web, not in the data lanes.
+  workflow_run:
+    workflows:
+      - ingest-daily
+      - rfq-fast
+      - rfq-reconcile
+      - rfq-award-join
+      - publog-nightly
+      - sam-daily
+      - fsc-names-backfill
+    types: [completed]
+    branches: [main]
+  # Kept so the callers above stay valid; a called run is a no-op.
   workflow_call:
     inputs:
       commit_report:
@@ -30,8 +46,10 @@ on:
         type: boolean
         default: true
 
+# In a called run, github.workflow is the caller's name: give those no-op runs a group of their own
+# so they never cancel, or get cancelled by, a real deploy.
 concurrency:
-  group: deploy-web-${{ inputs.pages_branch || 'main' }}
+  group: ${{ github.workflow == 'Deploy web' && format('deploy-web-{0}', inputs.pages_branch || 'main') || format('deploy-noop-{0}', github.run_id) }}
   cancel-in-progress: true
 
 env:
@@ -40,6 +58,11 @@ env:
 
 jobs:
   build-and-deploy:
+    # Skip when called by a data lane (it is deployed by the workflow_run trigger instead), and
+    # when that lane's run was cancelled (nothing new landed).
+    if: >-
+      github.workflow == 'Deploy web'
+      && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled')
     runs-on: ubuntu-latest
     permissions:
       contents: write
