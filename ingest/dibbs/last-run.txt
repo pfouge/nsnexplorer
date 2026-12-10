@@ -1,19 +1,18 @@
-at: 2026-12-08T20:51:20Z  sha: a791b9e79817adbf074f722a3f8618e918c7e5ff
+at: 2026-12-10T00:38:16Z  sha: 088e58e0e719894a06509b075fd6db60d239dec8
 == dates ==
-dibbs-dates[awd]: window 7 dates, to read 1 [12-07-2026]; back-fill 2 [04-13-2026, 04-10-2026]
-dibbs-dates[awd]: 12-07-2026 81 pages, 4026 of 4026 records (complete), 3483 loaded, 987 price points (first read)
-dibbs-dates[awd]: 04-13-2026 [back-fill] 3 pages, 129 of 129 records (complete), 114 loaded, 0 price points (first read)
-dibbs-dates[awd]: 04-10-2026 [back-fill] 2 pages, 79 of 79 records (complete), 67 loaded, 0 price points (first read)
-dibbs-dates[awd]: done. loaded 3 [12-07-2026, 04-13-2026, 04-10-2026]; settled 6; incomplete 0; failed 0; left for next run 0
-dibbs-dates[awd]: skip reasons {"unparseable NSN":433,"missing total":137}; price points skip reasons {"no solicitation number or non-positive total":2707,"no matching persisted solicitation":474}
+dibbs-dates[awd]: window 7 dates, to read 1 [12-08-2026]; back-fill 2 [04-09-2026, 04-08-2026]
+dibbs-dates[awd]: 12-08-2026 125 pages, 6220 of 6220 records (complete), 5268 loaded, 1340 price points (first read)
+dibbs-dates[awd]: 04-09-2026 [back-fill] 4 pages, 170 of 170 records (complete), 96 loaded, 0 price points (first read)
+dibbs-dates[awd]: 04-08-2026 [back-fill] 4 pages, 159 of 159 records (complete), 114 loaded, 0 price points (first read)
+dibbs-dates[awd]: done. loaded 3 [12-08-2026, 04-09-2026, 04-08-2026]; settled 6; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: skip reasons {"unparseable NSN":930,"missing total":141}; price points skip reasons {"no solicitation number or non-positive total":4490,"no matching persisted solicitation":640}
 == errors and retries ==
-jarFetch attempt 1 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=04-13-2026 (ECONNRESET); retrying in 20s
-jarFetch attempt 2 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=04-13-2026 (ECONNRESET); retrying in 40s
-jarFetch attempt 3 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=04-13-2026 (ECONNRESET); retrying in 60s
-dibbs-dates[awd]: done. loaded 3 [12-07-2026, 04-13-2026, 04-10-2026]; settled 6; incomplete 0; failed 0; left for next run 0
+jarFetch attempt 1 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=12-08-2026 (UND_ERR_SOCKET); retrying in 20s
+jarFetch attempt 2 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=12-08-2026 (UND_ERR_CONNECT_TIMEOUT); retrying in 40s
+dibbs-dates[awd]: done. loaded 3 [12-08-2026, 04-09-2026, 04-08-2026]; settled 6; incomplete 0; failed 0; left for next run 0
 == log tail ==
-loadAwardGridActions: 67 loaded, 12 skipped
-loadPricePointsFromAwards: 79 award records, matched=0 loaded=0 skipped=79 {"no solicitation number or non-positive total":10,"no matching persisted solicitation":69}
-dibbs-dates[awd]: 04-10-2026 [back-fill] 2 pages, 79 of 79 records (complete), 67 loaded, 0 price points (first read)
-dibbs-dates[awd]: done. loaded 3 [12-07-2026, 04-13-2026, 04-10-2026]; settled 6; incomplete 0; failed 0; left for next run 0
-dibbs-dates[awd]: skip reasons {"unparseable NSN":433,"missing total":137}; price points skip reasons {"no solicitation number or non-positive total":2707,"no matching persisted solicitation":474}
+loadAwardGridActions: 114 loaded, 45 skipped
+loadPricePointsFromAwards: 159 award records, matched=0 loaded=0 skipped=159 {"no solicitation number or non-positive total":29,"no matching persisted solicitation":130}
+dibbs-dates[awd]: 04-08-2026 [back-fill] 4 pages, 159 of 159 records (complete), 114 loaded, 0 price points (first read)
+dibbs-dates[awd]: done. loaded 3 [12-08-2026, 04-09-2026, 04-08-2026]; settled 6; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: skip reasons {"unparseable NSN":930,"missing total":141}; price points skip reasons {"no solicitation number or non-positive total":4490,"no matching persisted solicitation":640}
