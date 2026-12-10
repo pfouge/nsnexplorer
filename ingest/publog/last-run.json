@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-08T21:51:27.723Z",
+  "at": "2026-12-10T00:33:14.326Z",
   "counts": {
-    "pub.nsns": 205692,
-    "pub.part_numbers": 724509,
-    "pub.suppliers": 33753,
-    "pub.amsc_observations": 200708,
-    "pub.nsns with item_name": 205390,
-    "pub.nsns with characteristics": 182021,
-    "pub.nsns with amsc observation": 200486
+    "pub.nsns": 206503,
+    "pub.part_numbers": 727012,
+    "pub.suppliers": 33814,
+    "pub.amsc_observations": 201493,
+    "pub.nsns with item_name": 206201,
+    "pub.nsns with characteristics": 182587,
+    "pub.nsns with amsc observation": 201271
   }
 }
