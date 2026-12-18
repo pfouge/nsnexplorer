@@ -1,7 +1,7 @@
 == files ==
-total 12422728
+total 12422724
 drwxr-xr-x  2 runner runner       4096 Dec  1 20:17 .
-drwxrwxrwt 14 root   root         4096 Dec 17 16:09 ..
+drwxrwxrwt 14 root   root         4096 Dec 18 16:12 ..
 -rw-r--r--  1 runner runner  371182966 Nov 13 15:29 P_CAGE.CSV
 -rw-r--r--  1 runner runner  988542219 Nov 13 15:34 P_FLIS_NSN.CSV
 -rw-r--r--  1 runner runner    4789280 Nov 13 15:34 P_HELP.CSV
@@ -130,10 +130,10 @@ drwxrwxrwt 14 root   root         4096 Dec 17 16:09 ..
 "000000057","9B","","",""
 == load output (tail) ==
 load.mjs: V_FLIS_CANCELLED_NIIN.CSV header row found; resolved columns (0-based): niin=0(header) cancelled_niin_fsc=1(header) cancelled_niin=2(header) niin_stat_cd=3(header) eff_date=4(header) demil=5(header)
-load.mjs: V_FLIS_CANCELLED_NIIN.CSV: 907606 rows scanned, 44759 involving a tracked NIIN, 0 malformed row(s) skipped, 162 written
-load.mjs: V_FLIS_CANCELLED_NIIN.CSV DEMIL distribution: -:35 A:40776 B:2278 C:188 D:411 E:4 F:29 G:21 Q:944 X:73
-load.mjs: V_FLIS_CANCELLED_NIIN.CSV NIIN_STAT_CD distribution: 0:5 3:9 5:27893 6:1 7:16851
-load.mjs: V_FLIS_CANCELLED_NIIN.CSV: 44759 kept, 162 written, 907606 rows scanned
+load.mjs: V_FLIS_CANCELLED_NIIN.CSV: 907606 rows scanned, 45056 involving a tracked NIIN, 0 malformed row(s) skipped, 298 written
+load.mjs: V_FLIS_CANCELLED_NIIN.CSV DEMIL distribution: -:35 A:41037 B:2303 C:188 D:414 E:4 F:29 G:21 Q:952 X:73
+load.mjs: V_FLIS_CANCELLED_NIIN.CSV NIIN_STAT_CD distribution: 0:5 3:9 5:28046 6:1 7:16995
+load.mjs: V_FLIS_CANCELLED_NIIN.CSV: 45056 kept, 298 written, 907606 rows scanned
 load.mjs: P_HELP.CSV header row found; resolved columns (0-based): code=0(header) literal=1(header) description=2(header) regs=3(header)
 load.mjs: P_HELP.CSV: 36497 rows scanned, 36497 kept (32014 distinct codes, 4483 repeated CODE value(s) collapsed to the last row), 0 malformed row(s) skipped, 2 written
 load.mjs: P_HELP.CSV: 36497 kept, 2 written, 36497 rows scanned
@@ -143,14 +143,14 @@ load.mjs: V_COLLOQUIAL_NAME.CSV: 34006 kept, 0 written, 34006 rows scanned
 load.mjs: V_FLIS_MANAGEMENT.CSV first line: "NIIN","EFFECTIVE_DATE","MOE","AAC","SOS","SOSM","UI","UI_CONV_FAC","UOM","UOM_QTY","UNIT_PRICE","QUP","CIIC","SLC","REP_REC_CODE","MGMT_CTL","NET_PRICE","USC","ROW_OBS_DT"
 load.mjs: V_FLIS_MANAGEMENT.CSV header names not mapped (kept in extra when non-blank): SOSM, UI_CONV_FAC, UOM, UOM_QTY, MGMT_CTL, NET_PRICE, USC, ROW_OBS_DT
 load.mjs: V_FLIS_MANAGEMENT.CSV (source FLIS) header row found; resolved columns (0-based): niin=0(header) moe_cd=2(header) effective_date=1(header) aac=3(header) sos=4(header) ui=6(header) unit_price=10(header) qup=11(header) ciic=12(header) slc=13(header) repairability=14(header)
-load.mjs: V_FLIS_MANAGEMENT.CSV: 19948341 rows scanned, 654141 on tracked NIINs, 0 malformed row(s) skipped, 59082 repeated (nsn, source, moe_cd) key(s) collapsed to the last row, 3062 written
-load.mjs: V_FLIS_MANAGEMENT.CSV UI distribution (tracked rows): -:27 7M:16 AM:13 AT:37 AY:3616 BA:5 BD:35 BE:25 BF:469 BG:315 BT:6809 BX:8928 CA:940 CF:15 CL:231 CM:27 CN:2923 CO:894 CS:2035 CY:506 CZ:12 DR:1199 DZ:166 EA:537151 FT:8675 FV:127 FY:16 GL:3043 GP:3 GR:45 HD:5470 IN:55 JR:145 KG:7 KT:9860 LB:1133 LG:417 LI:59 MC:52 MM:2 ... (+30 more values)
-load.mjs: V_FLIS_MANAGEMENT.CSV SLC distribution (tracked rows): -:53 0:580385 1:55 2:685 3:644 4:3202 5:610 6:3628 7:3160 8:233 9:1519 A:160 B:18 C:183 D:1 E:18 F:1044 G:602 H:4433 I:948 J:493 K:2451 L:114 M:12979 N:90 P:694 Q:10525 R:1293 S:11629 T:315 U:590 V:291 W:4165 X:725 Y:5147 Z:1059
-load.mjs: V_FLIS_MANAGEMENT.CSV SOS distribution (tracked rows): A12:15 AKZ:540 B14:89 B16:185 B17:150 B64:62 F04:4 F06:32 F2U:4 F77:8 FGZ:53 FHZ:86 FLZ:193 FPD:20 FZZ:8 G13:4 G36:100 G69:52 GSA:511 HM8:16 JCD:8 JDF:4 JVS:938 LA9:4 MPB:157 NRP:624 SMS:648586 ZNC:1452 ZQC:236
-load.mjs: V_FLIS_MANAGEMENT.CSV AAC distribution (tracked rows): -:3 A:18 B:50 C:2076 D:119402 E:6 F:58 G:85 H:50619 I:991 J:99722 K:6 L:65099 M:38 N:1 P:48 Q:877 R:129 S:2 T:2 U:1 V:1980 W:144 X:825 Y:1012 Z:310947
-load.mjs: V_FLIS_MANAGEMENT.CSV CIIC distribution (tracked rows): -:53 1:4 3:9 4:96 6:1 7:17164 9:48 C:2 I:414 J:1956 M:222 N:767 O:4 P:1 Q:336 R:204 S:10 U:627665 V:1283 X:366 Y:497 Z:3039
-load.mjs: V_FLIS_MANAGEMENT.CSV repairability distribution (tracked rows): -:304973 A:3600 C:1246 D:6040 E:38 F:14008 H:1035 K:101 L:112 M:347 N:197977 NN:42 O:2051 P:3575 Q:4 R:410 S:2 T:290 U:417 W:33 Z:117589 ZN:251
-load.mjs: V_FLIS_MANAGEMENT.CSV MOE distribution (tracked rows): DA:97351 DF:108177 DJ:592 DM:47093 DN:164554 DP:4 DS:215009 GE:44 GP:20057 RA:4 TG:222 VA:1034
+load.mjs: V_FLIS_MANAGEMENT.CSV: 19948341 rows scanned, 659929 on tracked NIINs, 0 malformed row(s) skipped, 59477 repeated (nsn, source, moe_cd) key(s) collapsed to the last row, 5403 written
+load.mjs: V_FLIS_MANAGEMENT.CSV UI distribution (tracked rows): -:27 7M:16 AM:13 AT:37 AY:3644 BA:5 BD:35 BE:25 BF:474 BG:315 BT:6841 BX:9026 CA:940 CF:15 CL:237 CM:27 CN:2923 CO:894 CS:2048 CY:515 CZ:12 DR:1204 DZ:166 EA:542161 FT:8746 FV:127 FY:16 GL:3043 GP:3 GR:45 HD:5550 IN:55 JR:145 KG:7 KT:9883 LB:1146 LG:422 LI:59 MC:52 MM:2 ... (+30 more values)
+load.mjs: V_FLIS_MANAGEMENT.CSV SLC distribution (tracked rows): -:53 0:585561 1:55 2:685 3:646 4:3202 5:610 6:3634 7:3163 8:238 9:1699 A:164 B:44 C:183 D:1 E:18 F:1044 G:602 H:4433 I:948 J:493 K:2473 L:114 M:13089 N:90 P:694 Q:10605 R:1306 S:11745 T:315 U:599 V:291 W:4182 X:725 Y:5157 Z:1068
+load.mjs: V_FLIS_MANAGEMENT.CSV SOS distribution (tracked rows): A12:15 AKZ:540 B14:89 B16:185 B17:150 B64:62 F04:4 F06:36 F2U:4 F77:8 FGZ:53 FHZ:86 FLZ:197 FPD:20 FZZ:8 G13:4 G36:100 G69:52 GSA:515 HM8:16 JCD:8 JDF:4 JVS:946 LA9:4 MPB:157 NRP:637 SMS:654337 ZNC:1456 ZQC:236
+load.mjs: V_FLIS_MANAGEMENT.CSV AAC distribution (tracked rows): -:3 A:18 B:50 C:2096 D:119990 E:6 F:58 G:85 H:50732 I:995 J:100680 K:6 L:65519 M:38 N:1 P:48 Q:877 R:129 S:2 T:2 U:1 V:1989 W:144 X:839 Y:1027 Z:314594
+load.mjs: V_FLIS_MANAGEMENT.CSV CIIC distribution (tracked rows): -:53 1:4 3:9 4:96 6:1 7:17488 9:48 C:2 I:414 J:1956 M:222 N:774 O:4 P:1 Q:336 R:204 S:10 U:633088 V:1283 X:366 Y:509 Z:3061
+load.mjs: V_FLIS_MANAGEMENT.CSV repairability distribution (tracked rows): -:307635 A:3629 C:1250 D:6080 E:38 F:14101 H:1047 K:101 L:112 M:352 N:199896 NN:42 O:2066 P:3604 Q:4 R:410 S:2 T:298 U:419 W:33 Z:118559 ZN:251
+load.mjs: V_FLIS_MANAGEMENT.CSV MOE distribution (tracked rows): DA:98138 DF:109175 DJ:598 DM:47448 DN:166077 DP:4 DS:216971 GE:44 GP:20202 RA:4 TG:226 VA:1042
 RangeError: Maximum call stack size exceeded
     at priceStats (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load-management.mjs:183:39)
     at logFileSummary (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load-management.mjs:244:14)
@@ -167,20 +167,20 @@ RangeError: Maximum call stack size exceeded
     at async optional (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load.mjs:1021:15)
     at async main (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load.mjs:1115:5)
 ::warning::load.mjs: management files load failed (Maximum call stack size exceeded); continuing
-load.mjs: P_CAGE.CSV: 32460 loaded, 4158374 rows scanned
+load.mjs: P_CAGE.CSV: 32576 loaded, 4158374 rows scanned
 load.mjs: recorded successful run in ops.source_runs
 == management load output ==
 load.mjs: V_FLIS_MANAGEMENT.CSV first line: "NIIN","EFFECTIVE_DATE","MOE","AAC","SOS","SOSM","UI","UI_CONV_FAC","UOM","UOM_QTY","UNIT_PRICE","QUP","CIIC","SLC","REP_REC_CODE","MGMT_CTL","NET_PRICE","USC","ROW_OBS_DT"
 load.mjs: V_FLIS_MANAGEMENT.CSV header names not mapped (kept in extra when non-blank): SOSM, UI_CONV_FAC, UOM, UOM_QTY, MGMT_CTL, NET_PRICE, USC, ROW_OBS_DT
 load.mjs: V_FLIS_MANAGEMENT.CSV (source FLIS) header row found; resolved columns (0-based): niin=0(header) moe_cd=2(header) effective_date=1(header) aac=3(header) sos=4(header) ui=6(header) unit_price=10(header) qup=11(header) ciic=12(header) slc=13(header) repairability=14(header)
-load.mjs: V_FLIS_MANAGEMENT.CSV: 19948341 rows scanned, 654141 on tracked NIINs, 0 malformed row(s) skipped, 59082 repeated (nsn, source, moe_cd) key(s) collapsed to the last row, 3062 written
-load.mjs: V_FLIS_MANAGEMENT.CSV UI distribution (tracked rows): -:27 7M:16 AM:13 AT:37 AY:3616 BA:5 BD:35 BE:25 BF:469 BG:315 BT:6809 BX:8928 CA:940 CF:15 CL:231 CM:27 CN:2923 CO:894 CS:2035 CY:506 CZ:12 DR:1199 DZ:166 EA:537151 FT:8675 FV:127 FY:16 GL:3043 GP:3 GR:45 HD:5470 IN:55 JR:145 KG:7 KT:9860 LB:1133 LG:417 LI:59 MC:52 MM:2 ... (+30 more values)
-load.mjs: V_FLIS_MANAGEMENT.CSV SLC distribution (tracked rows): -:53 0:580385 1:55 2:685 3:644 4:3202 5:610 6:3628 7:3160 8:233 9:1519 A:160 B:18 C:183 D:1 E:18 F:1044 G:602 H:4433 I:948 J:493 K:2451 L:114 M:12979 N:90 P:694 Q:10525 R:1293 S:11629 T:315 U:590 V:291 W:4165 X:725 Y:5147 Z:1059
-load.mjs: V_FLIS_MANAGEMENT.CSV SOS distribution (tracked rows): A12:15 AKZ:540 B14:89 B16:185 B17:150 B64:62 F04:4 F06:32 F2U:4 F77:8 FGZ:53 FHZ:86 FLZ:193 FPD:20 FZZ:8 G13:4 G36:100 G69:52 GSA:511 HM8:16 JCD:8 JDF:4 JVS:938 LA9:4 MPB:157 NRP:624 SMS:648586 ZNC:1452 ZQC:236
-load.mjs: V_FLIS_MANAGEMENT.CSV AAC distribution (tracked rows): -:3 A:18 B:50 C:2076 D:119402 E:6 F:58 G:85 H:50619 I:991 J:99722 K:6 L:65099 M:38 N:1 P:48 Q:877 R:129 S:2 T:2 U:1 V:1980 W:144 X:825 Y:1012 Z:310947
-load.mjs: V_FLIS_MANAGEMENT.CSV CIIC distribution (tracked rows): -:53 1:4 3:9 4:96 6:1 7:17164 9:48 C:2 I:414 J:1956 M:222 N:767 O:4 P:1 Q:336 R:204 S:10 U:627665 V:1283 X:366 Y:497 Z:3039
-load.mjs: V_FLIS_MANAGEMENT.CSV repairability distribution (tracked rows): -:304973 A:3600 C:1246 D:6040 E:38 F:14008 H:1035 K:101 L:112 M:347 N:197977 NN:42 O:2051 P:3575 Q:4 R:410 S:2 T:290 U:417 W:33 Z:117589 ZN:251
-load.mjs: V_FLIS_MANAGEMENT.CSV MOE distribution (tracked rows): DA:97351 DF:108177 DJ:592 DM:47093 DN:164554 DP:4 DS:215009 GE:44 GP:20057 RA:4 TG:222 VA:1034
+load.mjs: V_FLIS_MANAGEMENT.CSV: 19948341 rows scanned, 659929 on tracked NIINs, 0 malformed row(s) skipped, 59477 repeated (nsn, source, moe_cd) key(s) collapsed to the last row, 5403 written
+load.mjs: V_FLIS_MANAGEMENT.CSV UI distribution (tracked rows): -:27 7M:16 AM:13 AT:37 AY:3644 BA:5 BD:35 BE:25 BF:474 BG:315 BT:6841 BX:9026 CA:940 CF:15 CL:237 CM:27 CN:2923 CO:894 CS:2048 CY:515 CZ:12 DR:1204 DZ:166 EA:542161 FT:8746 FV:127 FY:16 GL:3043 GP:3 GR:45 HD:5550 IN:55 JR:145 KG:7 KT:9883 LB:1146 LG:422 LI:59 MC:52 MM:2 ... (+30 more values)
+load.mjs: V_FLIS_MANAGEMENT.CSV SLC distribution (tracked rows): -:53 0:585561 1:55 2:685 3:646 4:3202 5:610 6:3634 7:3163 8:238 9:1699 A:164 B:44 C:183 D:1 E:18 F:1044 G:602 H:4433 I:948 J:493 K:2473 L:114 M:13089 N:90 P:694 Q:10605 R:1306 S:11745 T:315 U:599 V:291 W:4182 X:725 Y:5157 Z:1068
+load.mjs: V_FLIS_MANAGEMENT.CSV SOS distribution (tracked rows): A12:15 AKZ:540 B14:89 B16:185 B17:150 B64:62 F04:4 F06:36 F2U:4 F77:8 FGZ:53 FHZ:86 FLZ:197 FPD:20 FZZ:8 G13:4 G36:100 G69:52 GSA:515 HM8:16 JCD:8 JDF:4 JVS:946 LA9:4 MPB:157 NRP:637 SMS:654337 ZNC:1456 ZQC:236
+load.mjs: V_FLIS_MANAGEMENT.CSV AAC distribution (tracked rows): -:3 A:18 B:50 C:2096 D:119990 E:6 F:58 G:85 H:50732 I:995 J:100680 K:6 L:65519 M:38 N:1 P:48 Q:877 R:129 S:2 T:2 U:1 V:1989 W:144 X:839 Y:1027 Z:314594
+load.mjs: V_FLIS_MANAGEMENT.CSV CIIC distribution (tracked rows): -:53 1:4 3:9 4:96 6:1 7:17488 9:48 C:2 I:414 J:1956 M:222 N:774 O:4 P:1 Q:336 R:204 S:10 U:633088 V:1283 X:366 Y:509 Z:3061
+load.mjs: V_FLIS_MANAGEMENT.CSV repairability distribution (tracked rows): -:307635 A:3629 C:1250 D:6080 E:38 F:14101 H:1047 K:101 L:112 M:352 N:199896 NN:42 O:2066 P:3604 Q:4 R:410 S:2 T:298 U:419 W:33 Z:118559 ZN:251
+load.mjs: V_FLIS_MANAGEMENT.CSV MOE distribution (tracked rows): DA:98138 DF:109175 DJ:598 DM:47448 DN:166077 DP:4 DS:216971 GE:44 GP:20202 RA:4 TG:226 VA:1042
     at priceStats (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load-management.mjs:183:39)
     at logFileSummary (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load-management.mjs:244:14)
     at Module.loadManagement (file:///home/runner/work/nsnexplorer/nsnexplorer/ingest/publog/load-management.mjs:278:7)
