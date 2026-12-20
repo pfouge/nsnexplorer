@@ -1,20 +1,15 @@
-at: 2026-12-19T14:56:40Z  sha: 9b53bd13fcaf662867a7b06cad73a1b74145230f
+at: 2026-12-20T14:45:48Z  sha: 3a4e85175465f4b4d8db5f581f7237a864e1cc0e
 == dates ==
-dibbs-dates[awd]: window 7 dates, to read 1 [12-18-2026]; back-fill 2 [03-18-2026, 03-16-2026]
-dibbs-dates[awd]: 12-18-2026 68 pages, 3399 of 3399 records (complete), 2858 loaded, 481 price points (first read)
-dibbs-dates[awd]: 03-18-2026 [back-fill] 3 pages, 111 of 111 records (complete), 100 loaded, 0 price points (first read)
-dibbs-dates[awd]: 03-16-2026 [back-fill] fetch failed (ECONNRESET: fetch failed); continuing
-dibbs-dates[awd]: done. loaded 2 [12-18-2026, 03-18-2026]; settled 6; incomplete 0; failed 1 [03-16-2026]; left for next run 0
-dibbs-dates[awd]: skip reasons {"unparseable NSN":403,"fsc not in deep set":16,"missing total":133}; price points skip reasons {"no solicitation number or non-positive total":2707,"no matching persisted solicitation":246}
+dibbs-dates[awd]: window 7 dates, to read 0 []; back-fill 2 [03-16-2026, 03-13-2026]
+dibbs-dates[awd]: 03-16-2026 [back-fill] 9 pages, 443 of 443 records (complete), 103 loaded, 0 price points (first read)
+dibbs-dates[awd]: 03-13-2026 [back-fill] 2 pages, 92 of 92 records (complete), 82 loaded, 0 price points (first read)
+dibbs-dates[awd]: done. loaded 2 [03-16-2026, 03-13-2026]; settled 7; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: skip reasons {"unparseable NSN":348,"missing total":1,"fsc not in deep set":1}; price points skip reasons {"no solicitation number or non-positive total":377,"no matching persisted solicitation":158}
 == errors and retries ==
-jarFetch attempt 1 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=03-16-2026 (ECONNRESET); retrying in 20s
-jarFetch attempt 2 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=03-16-2026 (ECONNRESET); retrying in 40s
-jarFetch attempt 3 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=03-16-2026 (ECONNRESET); retrying in 60s
-dibbs-dates[awd]: 03-16-2026 [back-fill] fetch failed (ECONNRESET: fetch failed); continuing
-dibbs-dates[awd]: done. loaded 2 [12-18-2026, 03-18-2026]; settled 6; incomplete 0; failed 1 [03-16-2026]; left for next run 0
+dibbs-dates[awd]: done. loaded 2 [03-16-2026, 03-13-2026]; settled 7; incomplete 0; failed 0; left for next run 0
 == log tail ==
-jarFetch attempt 3 failed for https://www.dibbs.bsm.dla.mil/Awards/AwdRecs.aspx?category=post&TypeSrch=dt&Value=03-16-2026 (ECONNRESET); retrying in 60s
-dibbs-dates[awd]: 03-16-2026 [back-fill] fetch failed (ECONNRESET: fetch failed); continuing
-dibbs-dates[awd]: done. loaded 2 [12-18-2026, 03-18-2026]; settled 6; incomplete 0; failed 1 [03-16-2026]; left for next run 0
-dibbs-dates[awd]: skip reasons {"unparseable NSN":403,"fsc not in deep set":16,"missing total":133}; price points skip reasons {"no solicitation number or non-positive total":2707,"no matching persisted solicitation":246}
-::warning::dibbs-dates[awd]: DIBBS did not serve back-fill date(s) 03-16-2026; the next run reads them
+loadAwardGridActions: 82 loaded, 10 skipped
+loadPricePointsFromAwards: 92 award records, matched=0 loaded=0 skipped=92 {"no solicitation number or non-positive total":46,"no matching persisted solicitation":46}
+dibbs-dates[awd]: 03-13-2026 [back-fill] 2 pages, 92 of 92 records (complete), 82 loaded, 0 price points (first read)
+dibbs-dates[awd]: done. loaded 2 [03-16-2026, 03-13-2026]; settled 7; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: skip reasons {"unparseable NSN":348,"missing total":1,"fsc not in deep set":1}; price points skip reasons {"no solicitation number or non-positive total":377,"no matching persisted solicitation":158}
