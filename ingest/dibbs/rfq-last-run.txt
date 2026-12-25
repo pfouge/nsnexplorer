@@ -1,56 +1,58 @@
-at: 2026-12-24T16:31:57Z  sha: d577eda8aa8cf7c8dd68db96be5d601dce7e5ec7
+at: 2026-12-25T19:03:03Z  sha: 21a78b2c55435797e95fd67c2bb7085ffd25579a
 == fetch log tail ==
-fetch.mjs: wrote /tmp/rfq/rfq-12-11-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-12-10-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-12-09-2026-p1.html
-jarFetch attempt 1 failed for https://www.dibbs.bsm.dla.mil/Rfq/RfqRecs.aspx?category=post&TypeSrch=dt&Value=12-08-2026 (UND_ERR_CONNECT_TIMEOUT); retrying in 20s
-fetch.mjs: wrote /tmp/rfq/rfq-12-08-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-12-07-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-12-04-2026-p1.html
-jarFetch attempt 1 failed for https://www.dibbs.bsm.dla.mil/Rfq/RfqRecs.aspx?category=post&TypeSrch=dt&Value=12-03-2026 (UND_ERR_CONNECT_TIMEOUT); retrying in 20s
-fetch.mjs: wrote /tmp/rfq/rfq-12-03-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-12-02-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-12-01-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-30-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-27-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-26-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-25-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-24-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-23-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p1.html
-fetch.mjs: wrote /tmp/rfq/rfq-11-19-2026-p1.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p6.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p7.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p8.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p9.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p10.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p11.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p12.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p13.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p14.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p15.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p16.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p17.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p18.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p19.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p20.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p21.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p22.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p23.html
+fetch.mjs: wrote /tmp/rfq/rfq-11-20-2026-p24.html
 fetch.mjs: 25/25 dates fetched
 == load log tail ==
-loadRfqSolicitations: 0 loaded, 0 skipped {}
-reconcileOpenSolicitations: 1480 expired, 13362 cancelled (mode=full)
-pipeline.mjs: 25 files, 0 parsed records, 0 loaded, 0 skipped {}
-pipeline.mjs: reconcile (mode=full) — 1480 expired, 13362 cancelled
+loadRfqSolicitations: 41996 loaded, 1936 skipped {"non-nsn":1936}
+reconcileOpenSolicitations: 0 expired, 0 cancelled (mode=full)
+pipeline.mjs: 971 files, 47950 parsed records, 41996 loaded, 1936 skipped {"non-nsn":1936}
+pipeline.mjs: reconcile (mode=full) — 0 expired, 0 cancelled
 == fetched files ==
-total 108
-drwxr-xr-x  2 runner runner 4096 Dec 24 16:31 .
-drwxrwxrwt 15 root   root   4096 Dec 24 16:31 ..
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-19-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-20-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-23-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-24-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-25-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-26-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-27-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-11-30-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-12-01-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-12-02-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:31 rfq-12-03-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-04-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-07-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-08-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-09-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-10-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-11-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-14-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-15-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-16-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-17-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:30 rfq-12-18-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:29 rfq-12-21-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:29 rfq-12-22-2026-p1.html
--rw-r--r--  1 runner runner  246 Dec 24 16:29 rfq-12-23-2026-p1.html
+total 379436
+drwxr-xr-x  2 runner runner  49152 Dec 25 19:02 .
+drwxrwxrwt 14 root   root     4096 Dec 25 19:02 ..
+-rw-r--r--  1 runner runner 351943 Dec 25 18:59 rfq-11-20-2026-p1.html
+-rw-r--r--  1 runner runner 349223 Dec 25 19:00 rfq-11-20-2026-p10.html
+-rw-r--r--  1 runner runner 349472 Dec 25 19:00 rfq-11-20-2026-p11.html
+-rw-r--r--  1 runner runner 354219 Dec 25 19:00 rfq-11-20-2026-p12.html
+-rw-r--r--  1 runner runner 341178 Dec 25 19:00 rfq-11-20-2026-p13.html
+-rw-r--r--  1 runner runner 349905 Dec 25 19:00 rfq-11-20-2026-p14.html
+-rw-r--r--  1 runner runner 352460 Dec 25 19:01 rfq-11-20-2026-p15.html
+-rw-r--r--  1 runner runner 369614 Dec 25 19:01 rfq-11-20-2026-p16.html
+-rw-r--r--  1 runner runner 363335 Dec 25 19:01 rfq-11-20-2026-p17.html
+-rw-r--r--  1 runner runner 378997 Dec 25 19:01 rfq-11-20-2026-p18.html
+-rw-r--r--  1 runner runner 376123 Dec 25 19:01 rfq-11-20-2026-p19.html
+-rw-r--r--  1 runner runner 364384 Dec 25 18:59 rfq-11-20-2026-p2.html
+-rw-r--r--  1 runner runner 375836 Dec 25 19:01 rfq-11-20-2026-p20.html
+-rw-r--r--  1 runner runner 363376 Dec 25 19:01 rfq-11-20-2026-p21.html
+-rw-r--r--  1 runner runner 350083 Dec 25 19:02 rfq-11-20-2026-p22.html
+-rw-r--r--  1 runner runner 411310 Dec 25 19:02 rfq-11-20-2026-p23.html
+-rw-r--r--  1 runner runner 180530 Dec 25 19:02 rfq-11-20-2026-p24.html
+-rw-r--r--  1 runner runner 415118 Dec 25 18:59 rfq-11-20-2026-p3.html
+-rw-r--r--  1 runner runner 383574 Dec 25 18:59 rfq-11-20-2026-p4.html
+-rw-r--r--  1 runner runner 377395 Dec 25 18:59 rfq-11-20-2026-p5.html
+-rw-r--r--  1 runner runner 386661 Dec 25 18:59 rfq-11-20-2026-p6.html
+-rw-r--r--  1 runner runner 403497 Dec 25 19:00 rfq-11-20-2026-p7.html
+-rw-r--r--  1 runner runner 378702 Dec 25 19:00 rfq-11-20-2026-p8.html
+-rw-r--r--  1 runner runner 371870 Dec 25 19:00 rfq-11-20-2026-p9.html
+-rw-r--r--  1 runner runner 356202 Dec 25 18:52 rfq-11-23-2026-p1.html
+-rw-r--r--  1 runner runner 387833 Dec 25 18:53 rfq-11-23-2026-p10.html
+-rw-r--r--  1 runner runner 387281 Dec 25 18:54 rfq-11-23-2026-p11.html
