@@ -1,16 +1,15 @@
-at: 2026-12-26T15:13:25Z  sha: f06cbf5242e051dc8549dbd1420db98c327d9174
+at: 2026-12-27T15:40:16Z  sha: 3101d21eeee999c4a26b8cd4e66c2594a6a37683
 == dates ==
-dibbs-dates[awd]: window 7 dates, to read 1 [12-25-2026]; back-fill 2 [02-26-2026, 02-25-2026]
-dibbs-dates[awd]: 12-25-2026 2 pages, 63 of 63 records (complete), 42 loaded, 0 price points (first read)
-dibbs-dates[awd]: 02-26-2026 [back-fill] 3 pages, 108 of 108 records (complete), 93 loaded, 0 price points (first read)
-dibbs-dates[awd]: 02-25-2026 [back-fill] 9 pages, 403 of 403 records (complete), 67 loaded, 0 price points (first read)
-dibbs-dates[awd]: done. loaded 3 [12-25-2026, 02-26-2026, 02-25-2026]; settled 6; incomplete 0; failed 0; left for next run 0
-dibbs-dates[awd]: skip reasons {"missing total":30,"fsc not in deep set":1,"unparseable NSN":341}; price points skip reasons {"no solicitation number or non-positive total":416,"no matching persisted solicitation":158}
+dibbs-dates[awd]: window 7 dates, to read 0 []; back-fill 2 [02-24-2026, 02-23-2026]
+dibbs-dates[awd]: 02-24-2026 [back-fill] 4 pages, 187 of 187 records (complete), 137 loaded, 0 price points (first read)
+dibbs-dates[awd]: 02-23-2026 [back-fill] 13 pages, 625 of 625 records (complete), 591 loaded, 0 price points (first read)
+dibbs-dates[awd]: done. loaded 2 [02-24-2026, 02-23-2026]; settled 7; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: skip reasons {"unparseable NSN":84}; price points skip reasons {"no solicitation number or non-positive total":70,"no matching persisted solicitation":742}
 == errors and retries ==
-dibbs-dates[awd]: done. loaded 3 [12-25-2026, 02-26-2026, 02-25-2026]; settled 6; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: done. loaded 2 [02-24-2026, 02-23-2026]; settled 7; incomplete 0; failed 0; left for next run 0
 == log tail ==
-loadAwardGridActions: 67 loaded, 336 skipped
-loadPricePointsFromAwards: 403 award records, matched=0 loaded=0 skipped=403 {"no solicitation number or non-positive total":337,"no matching persisted solicitation":66}
-dibbs-dates[awd]: 02-25-2026 [back-fill] 9 pages, 403 of 403 records (complete), 67 loaded, 0 price points (first read)
-dibbs-dates[awd]: done. loaded 3 [12-25-2026, 02-26-2026, 02-25-2026]; settled 6; incomplete 0; failed 0; left for next run 0
-dibbs-dates[awd]: skip reasons {"missing total":30,"fsc not in deep set":1,"unparseable NSN":341}; price points skip reasons {"no solicitation number or non-positive total":416,"no matching persisted solicitation":158}
+loadAwardGridActions: 591 loaded, 34 skipped
+loadPricePointsFromAwards: 625 award records, matched=0 loaded=0 skipped=625 {"no solicitation number or non-positive total":30,"no matching persisted solicitation":595}
+dibbs-dates[awd]: 02-23-2026 [back-fill] 13 pages, 625 of 625 records (complete), 591 loaded, 0 price points (first read)
+dibbs-dates[awd]: done. loaded 2 [02-24-2026, 02-23-2026]; settled 7; incomplete 0; failed 0; left for next run 0
+dibbs-dates[awd]: skip reasons {"unparseable NSN":84}; price points skip reasons {"no solicitation number or non-positive total":70,"no matching persisted solicitation":742}
