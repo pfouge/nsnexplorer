@@ -1,12 +1,14 @@
-at: 2026-11-07T13:21:36Z  sha: 35acf546412faa3ae17174b7f59ef2d31b27b824
+at: 2026-12-31T14:46:02Z  sha: fa859afed0baae526fb2a05a93c4a39afbc5e410
 == fetch log tail (errors included) ==
-error: (EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15
+sam-dates: SAM.gov rejected the API key (HTTP 401: {"code":"900901","message":"Invalid Credentials","description":"Invalid Credentials. Make sure you have provided the correct security credentials"}). Generate a new public API key on SAM.gov (Workspace > Account Details) and save it as the GitHub secret SAM_API_KEY; stopping
+sam-dates: done. forward 0 days, back-fill 0 [], incomplete 0, failed 0, API KEY REJECTED; requests used 1, remaining unknown of unknown
+::error::SAM.gov rejected the API key. Generate a new public API key on SAM.gov (Workspace > Account Details) and save it as the GitHub secret SAM_API_KEY. Missed days are re-read automatically once it works.
 == migrate log tail ==
-skip  0007_fsc_guard_service_codes.sql (already applied)
-skip  0008_daily_stats.sql (already applied)
-skip  0009_accounts_watchlists.sql (already applied)
-skip  0010_contract_actions_raw_nsn_idx.sql (already applied)
-skip  0011_supplier_profiles.sql (already applied)
-skip  0012_dibbs_award_dates.sql (already applied)
-skip  0013_source_dates_ledger.sql (already applied)
+skip  0020_nsn_management.sql (already applied)
+skip  0021_usaspending_storage_limits.sql (already applied)
+skip  0022_contract_actions_build_indexes.sql (already applied)
+skip  0024_lock_down_api_surface.sql (already applied)
+skip  0025_function_search_path.sql (already applied)
+skip  0026_public_parents.sql (already applied)
+skip  0027_source_runs.sql (already applied)
 migrate: no-op, all migrations already applied
