@@ -1,77 +1,79 @@
 {
-  "at": "2027-01-01T02:18:43.837Z",
-  "ok": true,
-  "problems": [],
+  "at": "2027-01-02T02:19:42.654Z",
+  "ok": false,
+  "problems": [
+    "sam_gov stale (59.7h, limit 48h)"
+  ],
   "sources": [
     {
       "source": "dibbs_rfq",
       "label": "DIBBS open solicitations (rfq-fast, rfq-reconcile)",
-      "last_landed": "2026-12-31T19:33:34.857Z",
-      "age_hours": 6.8,
+      "last_landed": "2027-01-01T18:03:17.675Z",
+      "age_hours": 8.3,
       "max_age_hours": 48,
-      "newest_record": "2026-12-31",
-      "rows": 209014,
-      "open_rows": 9751,
+      "newest_record": "2027-01-01",
+      "rows": 209508,
+      "open_rows": 8047,
       "status": "ok"
     },
     {
       "source": "sam_gov",
       "label": "SAM.gov solicitations (sam-daily)",
       "last_landed": "2026-12-30T14:35:20.439Z",
-      "age_hours": 35.7,
+      "age_hours": 59.7,
       "max_age_hours": 48,
       "newest_record": "2026-12-30",
       "rows": 48669,
-      "open_rows": 6139,
-      "status": "ok"
+      "open_rows": 5780,
+      "status": "STALE"
     },
     {
       "source": "dibbs_awards",
       "label": "DIBBS award totals (ingest-daily)",
-      "last_landed": "2026-12-31T17:03:50.592Z",
-      "age_hours": 9.2,
+      "last_landed": "2027-01-01T17:02:42.029Z",
+      "age_hours": 9.3,
       "max_age_hours": 120,
-      "newest_record": "2026-12-30",
-      "rows": 484827,
+      "newest_record": "2026-12-31",
+      "rows": 485852,
       "status": "ok"
     },
     {
       "source": "price_points",
       "label": "Unit prices from award/solicitation join (ingest-daily, rfq-award-join)",
-      "last_landed": "2026-12-31T17:25:33.074Z",
+      "last_landed": "2027-01-01T17:24:35.770Z",
       "age_hours": 8.9,
       "max_age_hours": 120,
-      "newest_record": "2026-12-30",
-      "rows": 87748,
+      "newest_record": "2026-12-31",
+      "rows": 87997,
       "status": "ok"
     },
     {
       "source": "usaspending",
       "label": "USAspending contract actions (ingest-daily)",
-      "last_landed": "2026-12-31T16:56:49.913Z",
-      "age_hours": 9.4,
+      "last_landed": "2027-01-01T17:12:40.650Z",
+      "age_hours": 9.1,
       "max_age_hours": 336,
       "newest_record": "2028-05-31",
-      "rows": 2566008,
+      "rows": 2567953,
       "status": "ok"
     },
     {
       "source": "publog",
       "label": "PUB LOG / FLIS enrichment (publog-nightly)",
-      "last_landed": "2026-12-31T17:45:25.591Z",
-      "age_hours": 8.6,
+      "last_landed": "2027-01-01T18:04:22.489Z",
+      "age_hours": 8.3,
       "max_age_hours": 48,
       "newest_record": null,
-      "rows": 227015,
-      "with_item_name": 226698,
-      "with_characteristics": 196983,
+      "rows": 227331,
+      "with_item_name": 227013,
+      "with_characteristics": 197211,
       "status": "ok"
     },
     {
       "source": "sam_entities",
       "label": "SAM.gov supplier registrations (sam-entities-monthly)",
       "last_landed": "2026-10-13T01:07:11.137Z",
-      "age_hours": 1921.2,
+      "age_hours": 1945.2,
       "max_age_hours": 960,
       "newest_record": "2026-10-04",
       "rows": 8919,
@@ -81,10 +83,10 @@
     {
       "source": "supplier_web",
       "label": "Supplier website profiles (supplier-web-daily)",
-      "last_landed": "2026-12-31T19:00:36.039Z",
+      "last_landed": "2027-01-01T19:01:44.790Z",
       "age_hours": 7.3,
       "max_age_hours": 72,
-      "newest_record": "2026-12-31",
+      "newest_record": "2027-01-01",
       "rows": 7265,
       "read_ok": 5613,
       "customer_facing": false,
@@ -93,11 +95,11 @@
     {
       "source": "scoring",
       "label": "Target scoring (ingest-daily)",
-      "last_landed": "2026-12-31T17:11:39.792Z",
-      "age_hours": 9.1,
+      "last_landed": "2027-01-01T17:25:38.373Z",
+      "age_hours": 8.9,
       "max_age_hours": 72,
       "newest_record": null,
-      "rows": 34848,
+      "rows": 35252,
       "status": "ok"
     }
   ],
@@ -141,74 +143,74 @@
     {
       "check": "sam_open_services",
       "label": "Open SAM.gov service notices (letter service code; listed under /services/)",
-      "count": 1743,
+      "count": 1677,
       "status": "info"
     },
     {
       "check": "sam_open_equipment_services",
       "label": "Open SAM.gov equipment-service notices tied to a supply group (H, J, K, L, N, W)",
-      "count": 344,
+      "count": 317,
       "status": "info"
     },
     {
       "check": "sam_open_uncoded",
       "label": "Open SAM.gov notices with no code at all",
-      "count": 2548,
+      "count": 2370,
       "status": "info"
     },
     {
       "check": "sam_open_unclassified",
       "label": "Open SAM.gov notices with no product supply class (services or uncoded)",
-      "count": 4370,
+      "count": 4121,
       "status": "info"
     },
     {
       "check": "nsns_without_item_name",
       "label": "NSNs with no item name yet",
-      "count": 317,
+      "count": 318,
       "status": "info"
     },
     {
       "check": "suppliers_without_name",
       "label": "Supplier CAGE stubs awaiting PUB LOG name/address",
-      "count": 2064,
+      "count": 2062,
       "status": "info"
     }
   ],
   "history": [
     {
       "lane": "dibbs_awd",
-      "periods": 230,
-      "complete": 230,
+      "periods": 233,
+      "complete": 233,
       "incomplete": 0,
-      "oldest_complete": "2026-02-12",
-      "newest": "2026-12-30",
-      "records": 632805,
-      "last_read": "2026-12-31T17:03:52.093Z",
+      "oldest_complete": "2026-02-10",
+      "newest": "2026-12-31",
+      "records": 634134,
+      "last_read": "2027-01-01T17:02:43.421Z",
       "read_last_24h": [
         {
-          "day": "2026-12-30",
-          "expected": 2882,
-          "records": 2882,
-          "loaded": 2176,
-          "extra": 457,
+          "day": "2026-12-31",
+          "expected": 1153,
+          "records": 1153,
+          "loaded": 914,
+          "extra": 178,
           "complete": true,
           "fetches": 1
         },
         {
-          "day": "2026-02-13",
-          "expected": 115,
-          "records": 115,
-          "loaded": 106,
+          "day": "2026-02-11",
+          "expected": 97,
+          "records": 97,
+          "loaded": 77,
           "extra": 0,
           "complete": true,
           "fetches": 1
         },
         {
-          "day": "2026-02-12",
-          "expected": 69,
-          "records": 69,
-          "loaded": 59,
+          "day": "2026-02-10",
+          "expected": 79,
+          "records": 79,
+          "loaded": 63,
           "extra": 0,
           "complete": true,
           "fetches": 1
@@ -217,29 +219,29 @@
     },
     {
       "lane": "dibbs_rfq",
-      "periods": 135,
-      "complete": 135,
+      "periods": 137,
+      "complete": 137,
       "incomplete": 0,
-      "oldest_complete": "2026-05-21",
-      "newest": "2026-11-25",
-      "records": 192956,
-      "last_read": "2026-12-31T17:25:33.733Z",
+      "oldest_complete": "2026-05-20",
+      "newest": "2026-11-26",
+      "records": 195194,
+      "last_read": "2027-01-01T17:24:35.958Z",
       "read_last_24h": [
         {
-          "day": "2026-11-25",
-          "expected": 228,
-          "records": 228,
-          "loaded": 190,
-          "extra": 58,
+          "day": "2026-11-26",
+          "expected": 1732,
+          "records": 1732,
+          "loaded": 1582,
+          "extra": 596,
           "complete": true,
           "fetches": 1
         },
         {
-          "day": "2026-05-21",
-          "expected": 633,
-          "records": 633,
-          "loaded": 573,
-          "extra": 117,
+          "day": "2026-05-20",
+          "expected": 506,
+          "records": 506,
+          "loaded": 453,
+          "extra": 71,
           "complete": true,
           "fetches": 1
         }
@@ -412,29 +414,29 @@
     },
     {
       "lane": "usaspending_5330",
-      "periods": 156,
-      "complete": 156,
+      "periods": 158,
+      "complete": 158,
       "incomplete": 0,
-      "oldest_complete": "2013-09-01",
+      "oldest_complete": "2013-07-01",
       "newest": "2026-08-01",
-      "records": 541960,
-      "last_read": "2026-12-31T16:43:44.239Z",
+      "records": 543536,
+      "last_read": "2027-01-01T16:55:57.517Z",
       "read_last_24h": [
         {
-          "day": "2013-10-01",
-          "expected": 922,
-          "records": 922,
-          "loaded": 922,
-          "extra": 521,
+          "day": "2013-08-01",
+          "expected": 806,
+          "records": 806,
+          "loaded": 806,
+          "extra": 426,
           "complete": true,
           "fetches": 1
         },
         {
-          "day": "2013-09-01",
-          "expected": 792,
-          "records": 792,
-          "loaded": 792,
-          "extra": 402,
+          "day": "2013-07-01",
+          "expected": 770,
+          "records": 770,
+          "loaded": 770,
+          "extra": 399,
           "complete": true,
           "fetches": 1
         }
@@ -442,29 +444,29 @@
     },
     {
       "lane": "usaspending_5331",
-      "periods": 161,
-      "complete": 161,
+      "periods": 163,
+      "complete": 163,
       "incomplete": 0,
-      "oldest_complete": "2013-04-01",
+      "oldest_complete": "2013-02-01",
       "newest": "2026-08-01",
-      "records": 213624,
-      "last_read": "2026-12-31T16:41:56.136Z",
+      "records": 213861,
+      "last_read": "2027-01-01T16:55:11.223Z",
       "read_last_24h": [
         {
-          "day": "2013-05-01",
-          "expected": 121,
-          "records": 121,
-          "loaded": 121,
-          "extra": 65,
+          "day": "2013-03-01",
+          "expected": 130,
+          "records": 130,
+          "loaded": 130,
+          "extra": 82,
           "complete": true,
           "fetches": 1
         },
         {
-          "day": "2013-04-01",
-          "expected": 111,
-          "records": 111,
-          "loaded": 111,
-          "extra": 63,
+          "day": "2013-02-01",
+          "expected": 107,
+          "records": 107,
+          "loaded": 107,
+          "extra": 54,
           "complete": true,
           "fetches": 1
         }
@@ -473,21 +475,21 @@
     {
       "lane": "usaspending_5340",
       "periods": 59,
-      "complete": 58,
-      "incomplete": 1,
+      "complete": 59,
+      "incomplete": 0,
       "oldest_complete": "2021-10-01",
       "newest": "2026-08-01",
       "records": 514272,
-      "last_read": "2026-12-31T16:52:43.290Z",
+      "last_read": "2027-01-01T17:08:46.335Z",
       "read_last_24h": [
         {
           "day": "2026-08-01",
-          "expected": 17911,
+          "expected": 17930,
           "records": 10000,
           "loaded": 10000,
           "extra": 0,
-          "complete": false,
-          "fetches": 2
+          "complete": true,
+          "fetches": 3
         }
       ]
     },
@@ -570,31 +572,31 @@
     },
     {
       "lane": "usaspending_6515",
-      "periods": 34,
-      "complete": 33,
+      "periods": 35,
+      "complete": 34,
       "incomplete": 1,
       "oldest_complete": "2023-11-01",
       "newest": "2026-08-01",
-      "records": 340000,
-      "last_read": "2026-12-31T17:06:40.660Z",
+      "records": 350000,
+      "last_read": "2027-01-01T17:21:55.676Z",
       "read_last_24h": [
         {
           "day": "2026-08-01",
-          "expected": 46821,
-          "records": 10000,
-          "loaded": 10000,
-          "extra": 0,
-          "complete": false,
-          "fetches": 2
-        },
-        {
-          "day": "2023-11-01",
-          "expected": 41979,
+          "expected": 46839,
           "records": 10000,
           "loaded": 10000,
           "extra": 0,
           "complete": true,
           "fetches": 3
+        },
+        {
+          "day": "2023-10-01",
+          "expected": 33650,
+          "records": 10000,
+          "loaded": 10000,
+          "extra": 0,
+          "complete": false,
+          "fetches": 1
         }
       ]
     }
@@ -602,8 +604,8 @@
   "classes_by_render_depth": [
     {
       "render_depth": "deep",
-      "classes": 583,
-      "nsns": 227015
+      "classes": 584,
+      "nsns": 227331
     },
     {
       "render_depth": "excluded",
